@@ -2,8 +2,8 @@ const {chromium} = require('playwright');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
-const preview = require('node:url').pathToFileURL(path.resolve(__dirname,'../src/main/resources/web/index.html')).href;
-const base = process.env.BASE_URL || 'http://127.0.0.1:8382/';
+const preview = process.env.PAGES_URL || require('node:url').pathToFileURL(path.resolve(__dirname,'../src/main/resources/web/index.html')).href;
+const base = process.env.PAGES_URL || process.env.BASE_URL || 'http://127.0.0.1:8382/';
 const out = path.join(__dirname,'../build/screens');
 fs.mkdirSync(out,{recursive:true});
 (async()=>{
@@ -23,7 +23,14 @@ fs.mkdirSync(out,{recursive:true});
         assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Screen overflow '+width+' '+name);
       };
       const state=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('samarchik.world.v1')));
+      if(process.env.PAGES_URL) p.on('request',r=>{
+        if(new URL(r.url()).pathname.startsWith('/api/'))errors.push(r.url());
+      });
       await p.goto(url);
+      if(process.env.PAGES_URL) {
+        assert.match(await p.locator('footer').innerText(),/Browser preview/);
+        assert(await p.evaluate(()=>document.fonts.ready.then(()=>document.fonts.check('600 24px fraunces'))));
+      }
       await shot('home');
       await click('profile');
       await p.locator('aside').waitFor();
@@ -65,7 +72,12 @@ fs.mkdirSync(out,{recursive:true});
       await p.locator('label.pick').filter({hasText:'Biology'}).click();
       await p.click('#account button');await p.waitForSelector('dialog',{state:'hidden'});
       assert.equal((await state()).sessions[0].field,'science');
-      await click('profile');await click('perks');await click('accept');await click('close');
+      await click('profile');await click('perks');
+      if(process.env.PAGES_URL) {
+        const invite=await p.locator('input[aria-label="Demo link"]').inputValue();
+        assert(invite.startsWith(url+'#invite='));
+      }
+      await click('accept');await click('close');
       assert((await state()).unlocked);
       assert.deepEqual(errors,[]);
       await p.close();console.log('Passed',width);

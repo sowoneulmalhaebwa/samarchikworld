@@ -31,3 +31,5 @@ node tests/browser.cjs
 ~~~
 
 To install the optional test dependency locally, use `npm install --no-save --package-lock=false playwright` and `npx playwright install chromium`. Alternatively set `BROWSER_PATH` to a compatible Chromium executable. Set `BASE_URL` if using a different local port. The suite uses fresh profiles at 1350, 910, 390 and 320 pixels and writes screenshots into `build/screens`. It tests the server at the two wider sizes and the file preview at the two smaller ones. Automated checks cannot establish the 30-second discovery goal or replace the two human passes.
+
+To test the published preview at all four widths, run `PAGES_URL=https://sowoneulmalhaebwa.github.io/samarchikworld/ node tests/browser.cjs`. This also checks the preview mode, invite URL and absence of requests to the Kotlin API.

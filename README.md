@@ -2,9 +2,15 @@
 
 Samarchik World connects Thai university students and societies with those from other countries in a fun way.
 
-A local prototype for Ant and Porsche. A student in Thailand can organize a COIL study group with two or more students abroad, preview a public profile, and start a language exchange. The starting guest is a fictional Mahidol University International College computer science student named Ant. No enrollment is implied.
+A prototype for Ant and Porsche. A student in Thailand can organize a COIL study group with two or more students abroad, preview a public profile, and start a language exchange. The starting guest is a fictional Mahidol University International College computer science student named Ant. No enrollment is implied.
 
-## Open it
+## [Open the live preview](https://sowoneulmalhaebwa.github.io/samarchikworld/)
+
+Use this public link on a phone or desktop. No installation or account is required. GitHub Pages runs the browser demo with simulated participants. Each browser keeps its own progress and messages. Use fictional data and choose **Reset demo** in the footer to start fresh.
+
+Changes to the web folder on `main` publish automatically through the [Pages workflow](https://github.com/sowoneulmalhaebwa/samarchikworld/actions/workflows/pages.yml). For Kotlin API testing, run the app locally.
+
+## Run locally
 
 - **Design preview** — open [index.html](src/main/resources/web/index.html) directly in a modern browser. Keep the entire web folder together. No package installation or server is needed. Change a file and reload.
 - **Kotlin app** — open this folder in IntelliJ IDEA or run the command below from the root with JDK 26. Then visit [the local demo](http://127.0.0.1:8382/). Use `gradlew.bat` on Windows. The first build can download dependencies. Stop with Ctrl+C. Set `PORT` to change the port. Restart after editing resources.

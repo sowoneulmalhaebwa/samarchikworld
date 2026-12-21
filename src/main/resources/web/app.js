@@ -1,7 +1,8 @@
 'use strict';
 const $ = selector => document.querySelector(selector);
 const dialog = $('dialog');
-const local = location.protocol === 'file:';
+const filePreview = location.protocol === 'file:';
+const browserPreview = filePreview || location.hostname.endsWith('.github.io');
 const key = 'samarchik.world.v1';
 const esc = s => String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const day = (offset=0, date=Date.now()) => new Date(date + (offset*24+7)*3600000).toISOString().slice(0,10);
@@ -49,7 +50,7 @@ function toast(text){
   toastTimer=setTimeout(()=>$('#toast').textContent='',3400);
 }
 async function api(action,body){
-  if(local){
+  if(browserPreview){
     if(action==='account')return {id:state.id,name:body.name};
     if(action==='matches')return ranked();
     if(action==='schedule')return {start:dateAt(body.when)};
@@ -161,7 +162,7 @@ function render(){
   <div class="tools">${btn('theme',icon(state.dark?'sun':'moon'),'plain','Switch theme')}${btn('alerts',icon('bell'),'plain '+(!state.seen?'dot':''),'Notifications')}
   ${btn('profile',avatar(0,38)+icon('down',15),'plain','My profile')}</div></div>`;
   $('main').innerHTML=({Home:home,Sessions:sessions,Exchange:exchange,Campus:campusPage})[view]();
-  $('footer').innerHTML=`<span>${state.guest?'Guest demo':'Demo account'} · Fictional students & activities · ${local?'Browser preview':'Kotlin demo'}</span>${btn('setup',state.guest?'Try campus sign-in':'Edit profile','bare')}${btn('reset','Reset demo','bare')}`;
+  $('footer').innerHTML=`<span>${state.guest?'Guest demo':'Demo account'} · Fictional students & activities · ${browserPreview?'Browser preview':'Kotlin demo'}</span>${btn('setup',state.guest?'Try campus sign-in':'Edit profile','bare')}${btn('reset','Reset demo','bare')}`;
 }
 function go(name){
   dialog.close();view=name;filter='Upcoming';tab='Matches';language='All';render();window.scrollTo(0,0);
@@ -193,9 +194,9 @@ function pick(name,value,label,checked,type='radio'){
   return `<label class="pick"><input type="${type}" name="${name}" value="${value}" ${checked?'checked':''}>${label}</label>`;
 }
 function perks(){
-  const referral=(local?'':location.href.split('#')[0])+'#invite='+state.id;
+  const referral=(filePreview?'':location.href.split('#')[0])+'#invite='+state.id;
   modal('Invites & perks',`<p>${state.unlocked?'Both demo accounts unlocked extra conversation prompts.':'Simulate a friend joining to unlock extra conversation prompts for both accounts.'}</p>
-  <p class="note">${local?'Append this code to the preview address.':'This demo link works only on a device running the local server.'}</p><input aria-label="Demo link"  readonly value="${esc(referral)}">
+  <p class="note">${filePreview?'Append this code to the preview address.':browserPreview?'This link opens the public demo. Each browser keeps its own progress.':'This demo link works only on a device running the local server.'}</p><input aria-label="Demo link"  readonly value="${esc(referral)}">
   <div class="actions">${btn('copy','Copy demo link')}${state.unlocked?'':btn('accept','Simulate acceptance','primary')}</div>
   <h3>Connection previews</h3><p class="note">Only the switches are saved. No external accounts or contacts are accessed.</p>
   ${['LMS schedule','Social profile','Phone contacts'].map((s,i)=>btn('sync:'+i,s+' · '+(state.sync[i]?'On':'Off'),'choice')).join('')}`);
