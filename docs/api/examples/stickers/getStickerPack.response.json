@@ -1,0 +1,39 @@
+{
+  "success": true,
+  "data": {
+    "id": "43f7c74d-9145-591b-bfa7-77f31a909d04",
+    "name": "Thai Student Life",
+    "description": "Everyday Thai campus expressions.",
+    "coverUrl": "https://assets.example.invalid/thai/cover.webp",
+    "stickerCount": 3,
+    "unlockType": "FREE",
+    "isOwned": true,
+    "requirement": null,
+    "stickers": [
+      {
+        "id": "e4a17ec0-6318-579f-b437-e815a063d5d4",
+        "name": "Sawasdee",
+        "text": "สวัสดี",
+        "emoji": "🙏",
+        "assetUrl": "https://assets.example.invalid/thai/sawasdee.webp",
+        "animated": false
+      },
+      {
+        "id": "2ec2fc25-7506-5c71-a86f-6baae5f64034",
+        "name": "Keep Fighting",
+        "text": "สู้ ๆ",
+        "emoji": "💪",
+        "assetUrl": "https://assets.example.invalid/thai/susu.webp",
+        "animated": false
+      },
+      {
+        "id": "c2c6ab2e-fbbd-58da-a540-c34bfed6fc1c",
+        "name": "Thai Laughter",
+        "text": "555",
+        "emoji": "😂",
+        "assetUrl": "https://assets.example.invalid/thai/laugh.webp",
+        "animated": false
+      }
+    ]
+  }
+}

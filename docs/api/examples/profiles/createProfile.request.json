@@ -1,0 +1,20 @@
+{
+  "username": "ant",
+  "nickname": "Ant",
+  "universityId": "aff17a52-87bc-5554-8643-8f06bd796ac8",
+  "programId": "ade8e0cc-5a5d-530c-88dd-d23c9069466d",
+  "academicYear": 2,
+  "countryCode": "TH",
+  "nativeLanguages": [
+    "th"
+  ],
+  "learningLanguages": [
+    "en",
+    "ja"
+  ],
+  "interests": [
+    "Technology",
+    "Music",
+    "Design"
+  ]
+}

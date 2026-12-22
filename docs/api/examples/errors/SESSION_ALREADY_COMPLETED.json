@@ -1,0 +1,7 @@
+{
+  "success": false,
+  "error": {
+    "code": "SESSION_ALREADY_COMPLETED",
+    "message": "This session has already finished."
+  }
+}

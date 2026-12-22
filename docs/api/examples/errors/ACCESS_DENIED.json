@@ -1,0 +1,7 @@
+{
+  "success": false,
+  "error": {
+    "code": "ACCESS_DENIED",
+    "message": "You do not have access to this resource."
+  }
+}

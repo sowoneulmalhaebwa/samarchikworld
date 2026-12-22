@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "data": [
+    {
+      "userId": "5fb1d361-2322-593b-8314-9483d6ca4caf",
+      "nickname": "Yui",
+      "countryCode": "JP",
+      "universityName": "Waseda University",
+      "nativeLanguages": [
+        "ja"
+      ],
+      "learningLanguages": [
+        "th",
+        "en"
+      ],
+      "sharedInterests": [
+        "Technology",
+        "Design"
+      ],
+      "matchScore": 87,
+      "matchReasons": [
+        "COMPLEMENTARY_LANGUAGES",
+        "SHARED_INTERESTS",
+        "SIMILAR_ACADEMIC_FIELD"
+      ]
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "f745928a-5d61-5fc8-a409-a83e3ebc0dbf",
+      "type": "DIRECT",
+      "displayName": "Porsche",
+      "avatarUrl": null,
+      "participantCount": 2,
+      "lastMessage": {
+        "type": "TEXT",
+        "text": "Sure! Let's try it.",
+        "senderId": "00af9062-e83d-5b86-a25e-a26685c26f0d",
+        "sentAt": "2026-12-22T09:22:00Z"
+      },
+      "unreadCount": 1,
+      "isMuted": false,
+      "isPinned": true
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "data": {
+    "requestId": "772e1298-3980-5dd6-8fc8-7234efcac592",
+    "friendshipId": "3a8a7e7c-ec7b-510a-b4b2-9be3ca81fc95",
+    "status": "ACCEPTED",
+    "acceptedAt": "2026-12-22T09:17:00Z"
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "success": false,
+  "error": {
+    "code": "CONFLICT",
+    "message": "The action conflicts with the current state."
+  }
+}

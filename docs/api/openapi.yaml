@@ -1,0 +1,5345 @@
+openapi: 3.1.0
+info:
+  title: Samarchik World · Friends & Messaging
+  version: 0.2.0-draft
+  description: Proposed HTTP contract for the Kotlin and JavaScript teams. No deployed v1 service. Examples are
+    fictional. The local address is a target for future implementation. Use authenticated caller identity for
+    every operation. Timestamps are UTC. See RealtimeEvent for transport-independent notifications.
+servers:
+  - url: http://localhost:8382/api/v1
+    description: Proposed local development API
+security:
+  - bearerAuth: []
+tags:
+  - name: Profiles
+  - name: Friends
+  - name: Messaging
+  - name: Stickers
+  - name: Exchange
+  - name: COIL
+  - name: Notifications
+  - name: Moderation
+paths:
+  /profiles:
+    post:
+      tags:
+        - Profiles
+      summary: Complete onboarding
+      operationId: createProfile
+      description: Use the authenticated account ID. The program must belong to the selected university. Creating
+        a profile never verifies enrollment.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateProfileRequest'
+            examples:
+              default:
+                value:
+                  username: ant
+                  nickname: Ant
+                  universityId: aff17a52-87bc-5554-8643-8f06bd796ac8
+                  programId: ade8e0cc-5a5d-530c-88dd-d23c9069466d
+                  academicYear: 2
+                  countryCode: TH
+                  nativeLanguages:
+                    - th
+                  learningLanguages:
+                    - en
+                    - ja
+                  interests:
+                    - Technology
+                    - Music
+                    - Design
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CreateProfileResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      username: ant
+                      nickname: Ant
+                      academicYear: 2
+                      countryCode: TH
+                      nativeLanguages:
+                        - th
+                      learningLanguages:
+                        - en
+                        - ja
+                      interests:
+                        - Technology
+                        - Music
+                        - Design
+                      id: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                      avatarUrl: null
+                      bio: ''
+                      university:
+                        id: aff17a52-87bc-5554-8643-8f06bd796ac8
+                        name: Mahidol University
+                      program:
+                        id: ade8e0cc-5a5d-530c-88dd-d23c9069466d
+                        name: Computer Science
+                        faculty: MUIC
+                        track: INTERNATIONAL
+                      verificationStatus: UNVERIFIED
+                      createdAt: '2026-12-22T08:00:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /users/me:
+    get:
+      tags:
+        - Profiles
+      summary: Read your profile
+      operationId: getMe
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetMeResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      username: ant
+                      nickname: Ant
+                      academicYear: 2
+                      countryCode: TH
+                      nativeLanguages:
+                        - th
+                      learningLanguages:
+                        - en
+                        - ja
+                      interests:
+                        - Technology
+                        - Music
+                        - Design
+                      id: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                      avatarUrl: null
+                      bio: ''
+                      university:
+                        id: aff17a52-87bc-5554-8643-8f06bd796ac8
+                        name: Mahidol University
+                      program:
+                        id: ade8e0cc-5a5d-530c-88dd-d23c9069466d
+                        name: Computer Science
+                        faculty: MUIC
+                        track: INTERNATIONAL
+                      verificationStatus: UNVERIFIED
+                      createdAt: '2026-12-22T08:00:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+    patch:
+      tags:
+        - Profiles
+      summary: Update selected profile fields
+      operationId: updateMe
+      description: Omitted fields remain unchanged. Recheck verification after a campus change.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateMeRequest'
+            examples:
+              default:
+                value:
+                  bio: Learning Japanese through music.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/UpdateMeResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      username: ant
+                      nickname: Ant
+                      academicYear: 2
+                      countryCode: TH
+                      nativeLanguages:
+                        - th
+                      learningLanguages:
+                        - en
+                        - ja
+                      interests:
+                        - Technology
+                        - Music
+                        - Design
+                      id: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                      avatarUrl: null
+                      bio: Learning Japanese through music.
+                      university:
+                        id: aff17a52-87bc-5554-8643-8f06bd796ac8
+                        name: Mahidol University
+                      program:
+                        id: ade8e0cc-5a5d-530c-88dd-d23c9069466d
+                        name: Computer Science
+                        faculty: MUIC
+                        track: INTERNATIONAL
+                      verificationStatus: UNVERIFIED
+                      createdAt: '2026-12-22T08:00:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /users/{userId}:
+    get:
+      tags:
+        - Profiles
+      summary: View a student profile
+      operationId: getStudent
+      description: Return a generic unavailable result to blocked callers. BLOCKED is visible only to the blocker.
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: 00af9062-e83d-5b86-a25e-a26685c26f0d
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetStudentResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      id: 00af9062-e83d-5b86-a25e-a26685c26f0d
+                      nickname: Porsche
+                      avatarUrl: null
+                      username: porsche
+                      bio: Interested in design and international exchange!
+                      university:
+                        id: 8b1e0f2b-67f5-530b-adaa-d77477365b5b
+                        name: Thammasat University
+                      countryCode: TH
+                      interests:
+                        - Design
+                        - Technology
+                        - Photography
+                      relationship:
+                        status: NONE
+                        mutualFriendCount: 2
+                      statistics:
+                        completedSessions: 8
+                        studyStreak: 5
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /users/search:
+    get:
+      tags:
+        - Profiles
+      summary: Search visible student profiles
+      operationId: searchStudents
+      parameters:
+        - name: q
+          in: query
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 60
+          example: porsche
+          required: true
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchStudentsResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      - id: 00af9062-e83d-5b86-a25e-a26685c26f0d
+                        nickname: Porsche
+                        avatarUrl: null
+                    meta:
+                      nextCursor: null
+                      hasMore: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /universities:
+    get:
+      tags:
+        - Profiles
+      summary: Browse supported universities
+      operationId: listUniversities
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListUniversitiesResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      - id: aff17a52-87bc-5554-8643-8f06bd796ac8
+                        name: Mahidol University
+                      - id: 8b1e0f2b-67f5-530b-adaa-d77477365b5b
+                        name: Thammasat University
+                    meta:
+                      nextCursor: null
+                      hasMore: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /universities/{id}/programs:
+    get:
+      tags:
+        - Profiles
+      summary: Browse programs at one university
+      operationId: listPrograms
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: aff17a52-87bc-5554-8643-8f06bd796ac8
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListProgramsResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      - id: ade8e0cc-5a5d-530c-88dd-d23c9069466d
+                        name: Computer Science
+                        faculty: MUIC
+                        track: INTERNATIONAL
+                      - id: 82e7ca69-5aa1-5b65-882c-5fc0bfcd9e8e
+                        name: Biology
+                        faculty: Faculty of Science
+                        track: THAI
+                    meta:
+                      nextCursor: null
+                      hasMore: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /friends/requests:
+    post:
+      tags:
+        - Friends
+      summary: Send a friend request
+      operationId: requestFriend
+      description: Reject self-requests, duplicates, existing friendships and blocked pairs. Verify the shared
+        context when sourceId is provided.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestFriendRequest'
+            examples:
+              default:
+                value:
+                  recipientId: 00af9062-e83d-5b86-a25e-a26685c26f0d
+                  source: USERNAME_SEARCH
+                  message: Want to test the new sticker pack?
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequestFriendResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      id: 772e1298-3980-5dd6-8fc8-7234efcac592
+                      requesterId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                      recipientId: 00af9062-e83d-5b86-a25e-a26685c26f0d
+                      status: PENDING
+                      createdAt: '2026-12-22T09:15:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+    get:
+      tags:
+        - Friends
+      summary: List pending requests
+      operationId: listFriendRequests
+      parameters:
+        - name: direction
+          in: query
+          schema:
+            type: string
+            enum:
+              - INCOMING
+              - OUTGOING
+            default: INCOMING
+          example: INCOMING
+          required: false
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListFriendRequestsResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      - id: 772e1298-3980-5dd6-8fc8-7234efcac592
+                        requester:
+                          id: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                          nickname: Ant
+                          avatarUrl: null
+                        recipient:
+                          id: 00af9062-e83d-5b86-a25e-a26685c26f0d
+                          nickname: Porsche
+                          avatarUrl: null
+                        source: USERNAME_SEARCH
+                        message: Want to test the new sticker pack?
+                        status: PENDING
+                        createdAt: '2026-12-22T09:15:00Z'
+                    meta:
+                      nextCursor: null
+                      hasMore: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /friends/requests/{id}:
+    patch:
+      tags:
+        - Friends
+      summary: Resolve a pending friend request
+      operationId: respondToFriendRequest
+      description: Only the recipient can accept or decline. Only the requester can cancel.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: 772e1298-3980-5dd6-8fc8-7234efcac592
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RespondToFriendRequestRequest'
+            examples:
+              default:
+                value:
+                  action: ACCEPT
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RespondToFriendRequestResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      requestId: 772e1298-3980-5dd6-8fc8-7234efcac592
+                      friendshipId: 3a8a7e7c-ec7b-510a-b4b2-9be3ca81fc95
+                      status: ACCEPTED
+                      acceptedAt: '2026-12-22T09:17:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /friends:
+    get:
+      tags:
+        - Friends
+      summary: List accepted friends
+      operationId: listFriends
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListFriendsResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      - id: 00af9062-e83d-5b86-a25e-a26685c26f0d
+                        nickname: Porsche
+                        avatarUrl: null
+                        countryCode: TH
+                        universityName: Thammasat University
+                        presence: ONLINE
+                        friendSince: '2026-12-22T09:17:00Z'
+                    meta:
+                      nextCursor: null
+                      hasMore: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /friends/{userId}:
+    delete:
+      tags:
+        - Friends
+      summary: Remove a friendship
+      operationId: removeFriend
+      description: Remove the friendship in both directions. Retain message history.
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: 00af9062-e83d-5b86-a25e-a26685c26f0d
+      responses:
+        '204':
+          description: Success. No response body.
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /blocks:
+    get:
+      tags:
+        - Friends
+      summary: List your outgoing blocks
+      operationId: listBlocks
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListBlocksResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      - userId: 00af9062-e83d-5b86-a25e-a26685c26f0d
+                        blockedAt: '2026-12-22T11:15:00Z'
+                    meta:
+                      nextCursor: null
+                      hasMore: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+    post:
+      tags:
+        - Friends
+      summary: Block a student
+      operationId: blockStudent
+      description: End friendship, cancel pending requests and prevent new private contact in either direction.
+        Shared study rooms keep their own membership.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/BlockStudentRequest'
+            examples:
+              default:
+                value:
+                  userId: 00af9062-e83d-5b86-a25e-a26685c26f0d
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/BlockStudentResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      userId: 00af9062-e83d-5b86-a25e-a26685c26f0d
+                      blockedAt: '2026-12-22T11:15:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /blocks/{userId}:
+    delete:
+      tags:
+        - Friends
+      summary: Remove your block without restoring friendship
+      operationId: unblockStudent
+      parameters:
+        - in: path
+          name: userId
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: 00af9062-e83d-5b86-a25e-a26685c26f0d
+      responses:
+        '204':
+          description: Success. No response body.
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /conversations:
+    post:
+      tags:
+        - Messaging
+      summary: Open a direct conversation or create a group
+      operationId: openConversation
+      description: Supply other members only. Require friendship for direct chats. COIL and exchange conversations
+        are created by their respective workflows.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OpenConversationRequest'
+            examples:
+              default:
+                value:
+                  type: DIRECT
+                  participantIds:
+                    - 00af9062-e83d-5b86-a25e-a26685c26f0d
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpenConversationResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      id: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+                      type: DIRECT
+                      participants:
+                        - id: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                          nickname: Ant
+                          avatarUrl: null
+                        - id: 00af9062-e83d-5b86-a25e-a26685c26f0d
+                          nickname: Porsche
+                          avatarUrl: null
+                      createdAt: '2026-12-22T09:20:00Z'
+        '200':
+          description: Existing direct conversation for this pair.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OpenConversationResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      id: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+                      type: DIRECT
+                      participants:
+                        - id: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                          nickname: Ant
+                          avatarUrl: null
+                        - id: 00af9062-e83d-5b86-a25e-a26685c26f0d
+                          nickname: Porsche
+                          avatarUrl: null
+                      createdAt: '2026-12-22T09:20:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+    get:
+      tags:
+        - Messaging
+      summary: Retrieve the inbox
+      operationId: listConversations
+      description: Pinned conversations first, then most recent activity. Unread counts and preferences belong
+        to the caller.
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListConversationsResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      - id: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+                        type: DIRECT
+                        displayName: Porsche
+                        avatarUrl: null
+                        participantCount: 2
+                        lastMessage:
+                          type: TEXT
+                          text: Sure! Let's try it.
+                          senderId: 00af9062-e83d-5b86-a25e-a26685c26f0d
+                          sentAt: '2026-12-22T09:22:00Z'
+                        unreadCount: 1
+                        isMuted: false
+                        isPinned: true
+                    meta:
+                      nextCursor: null
+                      hasMore: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /conversations/{id}:
+    get:
+      tags:
+        - Messaging
+      summary: Read conversation membership
+      operationId: getConversation
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetConversationResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      id: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+                      type: DIRECT
+                      participants:
+                        - id: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                          nickname: Ant
+                          avatarUrl: null
+                        - id: 00af9062-e83d-5b86-a25e-a26685c26f0d
+                          nickname: Porsche
+                          avatarUrl: null
+                      createdAt: '2026-12-22T09:20:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /conversations/{id}/messages:
+    post:
+      tags:
+        - Messaging
+      summary: Send text or an unlocked sticker
+      operationId: sendMessage
+      description: Derive sender from token. Validate active membership, blocks, sticker ownership and reply target
+        within the same thread. Persist before notifying. Deduplicate per sender and conversation by clientMessageId.
+        Reject reuse with different content.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SendMessageRequest'
+            examples:
+              text:
+                value:
+                  clientMessageId: a370dc2c-350d-5bc8-a7ed-70fc41a9e083
+                  type: TEXT
+                  text: Hey Porsche! Wanna test the new sticker feature?
+                  replyToId: null
+              sticker:
+                value:
+                  clientMessageId: 387893a9-2711-5ce8-92a0-a3b109b6da9e
+                  type: STICKER
+                  stickerId: 2ec2fc25-7506-5c71-a86f-6baae5f64034
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendMessageResponse'
+              examples:
+                text:
+                  value:
+                    success: true
+                    data:
+                      id: 6ba6cc67-7a4c-5fdc-9eeb-04399cd5ffb0
+                      clientMessageId: a370dc2c-350d-5bc8-a7ed-70fc41a9e083
+                      conversationId: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+                      senderId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                      sequence: 1
+                      type: TEXT
+                      text: Hey Porsche! Wanna test the new sticker feature?
+                      sticker: null
+                      replyToId: null
+                      sentAt: '2026-12-22T09:21:00Z'
+                      editedAt: null
+                      reactions: []
+                sticker:
+                  value:
+                    success: true
+                    data:
+                      id: 88311607-97a5-5176-b3f2-8322ca159d8c
+                      clientMessageId: 387893a9-2711-5ce8-92a0-a3b109b6da9e
+                      conversationId: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+                      senderId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                      sequence: 3
+                      type: STICKER
+                      text: null
+                      sticker:
+                        id: 2ec2fc25-7506-5c71-a86f-6baae5f64034
+                        name: Keep Fighting
+                        text: สู้ ๆ
+                        emoji: 💪
+                        assetUrl: https://assets.example.invalid/thai/susu.webp
+                        animated: false
+                      replyToId: null
+                      sentAt: '2026-12-22T09:23:00Z'
+                      editedAt: null
+                      reactions: []
+        '200':
+          description: Same clientMessageId and payload. Return the original message.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SendMessageResponse'
+              examples:
+                text:
+                  value:
+                    success: true
+                    data:
+                      id: 6ba6cc67-7a4c-5fdc-9eeb-04399cd5ffb0
+                      clientMessageId: a370dc2c-350d-5bc8-a7ed-70fc41a9e083
+                      conversationId: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+                      senderId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                      sequence: 1
+                      type: TEXT
+                      text: Hey Porsche! Wanna test the new sticker feature?
+                      sticker: null
+                      replyToId: null
+                      sentAt: '2026-12-22T09:21:00Z'
+                      editedAt: null
+                      reactions: []
+                sticker:
+                  value:
+                    success: true
+                    data:
+                      id: 88311607-97a5-5176-b3f2-8322ca159d8c
+                      clientMessageId: 387893a9-2711-5ce8-92a0-a3b109b6da9e
+                      conversationId: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+                      senderId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                      sequence: 3
+                      type: STICKER
+                      text: null
+                      sticker:
+                        id: 2ec2fc25-7506-5c71-a86f-6baae5f64034
+                        name: Keep Fighting
+                        text: สู้ ๆ
+                        emoji: 💪
+                        assetUrl: https://assets.example.invalid/thai/susu.webp
+                        animated: false
+                      replyToId: null
+                      sentAt: '2026-12-22T09:23:00Z'
+                      editedAt: null
+                      reactions: []
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+    get:
+      tags:
+        - Messaging
+      summary: Load message history
+      operationId: listMessages
+      description: Without afterSequence start at the latest page and use cursor for older pages. With afterSequence,
+        return newer messages and continue forward with the same filter and cursor. Order each page by ascending
+        sequence. Include deletion markers.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+        - name: afterSequence
+          in: query
+          schema:
+            type: integer
+            minimum: 0
+          example: 0
+          required: false
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListMessagesResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      - id: 6ba6cc67-7a4c-5fdc-9eeb-04399cd5ffb0
+                        clientMessageId: a370dc2c-350d-5bc8-a7ed-70fc41a9e083
+                        conversationId: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+                        senderId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                        sequence: 1
+                        type: TEXT
+                        text: Hey Porsche! Wanna test the new sticker feature?
+                        sticker: null
+                        replyToId: null
+                        sentAt: '2026-12-22T09:21:00Z'
+                        editedAt: null
+                        reactions: []
+                      - id: a61d56cb-92a6-5ff3-b108-a736196dcddc
+                        clientMessageId: 3f094471-8b15-5f79-9197-c815f13d27cb
+                        conversationId: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+                        senderId: 00af9062-e83d-5b86-a25e-a26685c26f0d
+                        sequence: 2
+                        type: TEXT
+                        text: Sure! Let's try it.
+                        sticker: null
+                        replyToId: 6ba6cc67-7a4c-5fdc-9eeb-04399cd5ffb0
+                        sentAt: '2026-12-22T09:22:00Z'
+                        editedAt: null
+                        reactions: []
+                      - id: 88311607-97a5-5176-b3f2-8322ca159d8c
+                        clientMessageId: 387893a9-2711-5ce8-92a0-a3b109b6da9e
+                        conversationId: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+                        senderId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                        sequence: 3
+                        type: STICKER
+                        text: null
+                        sticker:
+                          id: 2ec2fc25-7506-5c71-a86f-6baae5f64034
+                          name: Keep Fighting
+                          text: สู้ ๆ
+                          emoji: 💪
+                          assetUrl: https://assets.example.invalid/thai/susu.webp
+                          animated: false
+                        replyToId: null
+                        sentAt: '2026-12-22T09:23:00Z'
+                        editedAt: null
+                        reactions: []
+                    meta:
+                      nextCursor: null
+                      hasMore: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /messages/{id}:
+    patch:
+      tags:
+        - Messaging
+      summary: Edit your text message
+      operationId: editMessage
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: 6ba6cc67-7a4c-5fdc-9eeb-04399cd5ffb0
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/EditMessageRequest'
+            examples:
+              default:
+                value:
+                  text: Hey Porsche! Want to try the stickers?
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/EditMessageResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      id: 6ba6cc67-7a4c-5fdc-9eeb-04399cd5ffb0
+                      clientMessageId: a370dc2c-350d-5bc8-a7ed-70fc41a9e083
+                      conversationId: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+                      senderId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                      sequence: 1
+                      type: TEXT
+                      text: Hey Porsche! Want to try the stickers?
+                      sticker: null
+                      replyToId: null
+                      sentAt: '2026-12-22T09:21:00Z'
+                      editedAt: '2026-12-22T09:24:00Z'
+                      reactions: []
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+    delete:
+      tags:
+        - Messaging
+      summary: Replace your message with a deletion marker
+      operationId: deleteMessage
+      description: Keep its ID and sequence so replies remain anchored. Clear the body and sticker.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: 6ba6cc67-7a4c-5fdc-9eeb-04399cd5ffb0
+      responses:
+        '204':
+          description: Success. No response body.
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /messages/{id}/reactions:
+    put:
+      tags:
+        - Messaging
+      summary: Set your one reaction to a message
+      operationId: setReaction
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: a61d56cb-92a6-5ff3-b108-a736196dcddc
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SetReactionRequest'
+            examples:
+              default:
+                value:
+                  emoji: ❤️
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SetReactionResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      messageId: a61d56cb-92a6-5ff3-b108-a736196dcddc
+                      reactions:
+                        - emoji: ❤️
+                          count: 1
+                          reactedByMe: true
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+    delete:
+      tags:
+        - Messaging
+      summary: Clear your reaction
+      operationId: removeReaction
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: a61d56cb-92a6-5ff3-b108-a736196dcddc
+      responses:
+        '204':
+          description: Success. No response body.
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /conversations/{id}/read:
+    put:
+      tags:
+        - Messaging
+      summary: Advance your read position
+      operationId: markRead
+      description: The message must belong to this conversation. Never move the read position backwards.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MarkReadRequest'
+            examples:
+              default:
+                value:
+                  lastReadMessageId: a61d56cb-92a6-5ff3-b108-a736196dcddc
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MarkReadResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      conversationId: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+                      lastReadSequence: 2
+                      unreadCount: 0
+                      readAt: '2026-12-22T09:22:10Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /sticker-packs:
+    get:
+      tags:
+        - Stickers
+      summary: Browse owned and locked sticker packs
+      operationId: listStickerPacks
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListStickerPacksResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      - id: 43f7c74d-9145-591b-bfa7-77f31a909d04
+                        name: Thai Student Life
+                        description: Everyday Thai campus expressions.
+                        coverUrl: https://assets.example.invalid/thai/cover.webp
+                        stickerCount: 3
+                        unlockType: FREE
+                        isOwned: true
+                        requirement: null
+                      - id: c31a0efb-7723-5091-bccd-30d06d00e110
+                        name: COIL Crew
+                        description: Celebrate international teamwork.
+                        coverUrl: https://assets.example.invalid/coil/cover.webp
+                        stickerCount: 16
+                        unlockType: COIL_COMPLETION
+                        isOwned: false
+                        requirement:
+                          target: 1
+                          progress: 0
+                    meta:
+                      nextCursor: null
+                      hasMore: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /sticker-packs/{id}:
+    get:
+      tags:
+        - Stickers
+      summary: Preview one pack
+      operationId: getStickerPack
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: 43f7c74d-9145-591b-bfa7-77f31a909d04
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetStickerPackResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      id: 43f7c74d-9145-591b-bfa7-77f31a909d04
+                      name: Thai Student Life
+                      description: Everyday Thai campus expressions.
+                      coverUrl: https://assets.example.invalid/thai/cover.webp
+                      stickerCount: 3
+                      unlockType: FREE
+                      isOwned: true
+                      requirement: null
+                      stickers:
+                        - id: e4a17ec0-6318-579f-b437-e815a063d5d4
+                          name: Sawasdee
+                          text: สวัสดี
+                          emoji: 🙏
+                          assetUrl: https://assets.example.invalid/thai/sawasdee.webp
+                          animated: false
+                        - id: 2ec2fc25-7506-5c71-a86f-6baae5f64034
+                          name: Keep Fighting
+                          text: สู้ ๆ
+                          emoji: 💪
+                          assetUrl: https://assets.example.invalid/thai/susu.webp
+                          animated: false
+                        - id: c2c6ab2e-fbbd-58da-a540-c34bfed6fc1c
+                          name: Thai Laughter
+                          text: '555'
+                          emoji: 😂
+                          assetUrl: https://assets.example.invalid/thai/laugh.webp
+                          animated: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /users/me/sticker-packs:
+    get:
+      tags:
+        - Stickers
+      summary: List your unlocked packs
+      operationId: listOwnedPacks
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListOwnedPacksResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      - id: 43f7c74d-9145-591b-bfa7-77f31a909d04
+                        name: Thai Student Life
+                        description: Everyday Thai campus expressions.
+                        coverUrl: https://assets.example.invalid/thai/cover.webp
+                        stickerCount: 3
+                        unlockType: FREE
+                        isOwned: true
+                        requirement: null
+                    meta:
+                      nextCursor: null
+                      hasMore: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /sticker-packs/{id}/claim:
+    post:
+      tags:
+        - Stickers
+      summary: Claim an earned sticker pack
+      operationId: claimStickerPack
+      description: Check eligibility server-side. A repeat claim returns the owned pack without granting it twice.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: c31a0efb-7723-5091-bccd-30d06d00e110
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ClaimStickerPackResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      id: c31a0efb-7723-5091-bccd-30d06d00e110
+                      name: COIL Crew
+                      description: Celebrate international teamwork.
+                      coverUrl: https://assets.example.invalid/coil/cover.webp
+                      stickerCount: 16
+                      unlockType: COIL_COMPLETION
+                      isOwned: true
+                      requirement:
+                        target: 1
+                        progress: 1
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /users/me/stickers/recent:
+    get:
+      tags:
+        - Stickers
+      summary: Read recently sent stickers, newest first
+      operationId: listRecentStickers
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListRecentStickersResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      - id: 2ec2fc25-7506-5c71-a86f-6baae5f64034
+                        name: Keep Fighting
+                        text: สู้ ๆ
+                        emoji: 💪
+                        assetUrl: https://assets.example.invalid/thai/susu.webp
+                        animated: false
+                    meta:
+                      nextCursor: null
+                      hasMore: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /matches:
+    get:
+      tags:
+        - Exchange
+      summary: Suggest international exchange partners
+      operationId: listMatches
+      description: Return eligible partners abroad in descending score order. Exclude blocked accounts. Scores
+        are suggestions, not probabilities.
+      parameters:
+        - name: language
+          in: query
+          schema:
+            $ref: '#/components/schemas/LanguageCode'
+          example: ja
+          required: false
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListMatchesResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      - userId: 5fb1d361-2322-593b-8314-9483d6ca4caf
+                        nickname: Yui
+                        countryCode: JP
+                        universityName: Waseda University
+                        nativeLanguages:
+                          - ja
+                        learningLanguages:
+                          - th
+                          - en
+                        sharedInterests:
+                          - Technology
+                          - Design
+                        matchScore: 87
+                        matchReasons:
+                          - COMPLEMENTARY_LANGUAGES
+                          - SHARED_INTERESTS
+                          - SIMILAR_ACADEMIC_FIELD
+                    meta:
+                      nextCursor: null
+                      hasMore: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /exchanges:
+    post:
+      tags:
+        - Exchange
+      summary: Invite a language partner
+      operationId: requestExchange
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RequestExchangeRequest'
+            examples:
+              default:
+                value:
+                  partnerId: 5fb1d361-2322-593b-8314-9483d6ca4caf
+                  offeredLanguage: th
+                  requestedLanguage: ja
+                  message: Would you like to practice Thai together?
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RequestExchangeResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      partnerId: 5fb1d361-2322-593b-8314-9483d6ca4caf
+                      offeredLanguage: th
+                      requestedLanguage: ja
+                      id: d0319d1a-f4f2-5f9a-81c7-65c8e603ed23
+                      requesterId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                      status: PENDING
+                      conversationId: null
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /exchanges/{id}:
+    patch:
+      tags:
+        - Exchange
+      summary: Accept or decline a language exchange
+      operationId: respondToExchange
+      description: Only the invited partner may decide. Acceptance creates a LANGUAGE_EXCHANGE chat without creating
+        a friendship. On decline conversationId stays null.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: d0319d1a-f4f2-5f9a-81c7-65c8e603ed23
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvitationDecision'
+            examples:
+              default:
+                value:
+                  action: ACCEPT
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RespondToExchangeResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      partnerId: 5fb1d361-2322-593b-8314-9483d6ca4caf
+                      offeredLanguage: th
+                      requestedLanguage: ja
+                      id: d0319d1a-f4f2-5f9a-81c7-65c8e603ed23
+                      requesterId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                      status: ACCEPTED
+                      conversationId: bfde0869-b6c2-5c2c-9c22-cb30a1d3a63e
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /coil/sessions:
+    get:
+      tags:
+        - COIL
+      summary: List your sessions and invitations
+      operationId: listSessions
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListSessionsResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      - title: Human–Computer Interaction
+                        subject: COMPUTER_SCIENCE
+                        description: Compare student app designs across countries.
+                        scheduledAt: '2030-12-25T09:00:00Z'
+                        durationMinutes: 60
+                        language: en
+                        id: 569e6663-cb99-5804-a26d-0cf4444bc6cc
+                        hostId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                        status: SCHEDULED
+                        conversationId: 5f73f9c0-704e-5427-92fc-b2876b8a0bba
+                        participants:
+                          - userId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                            countryCode: TH
+                            status: ACCEPTED
+                          - userId: 5fb1d361-2322-593b-8314-9483d6ca4caf
+                            countryCode: JP
+                            status: INVITED
+                          - userId: 24d66e54-ac9e-50e4-902a-27c01916493b
+                            countryCode: BR
+                            status: INVITED
+                    meta:
+                      nextCursor: null
+                      hasMore: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+    post:
+      tags:
+        - COIL
+      summary: Schedule international study and open its room
+      operationId: scheduleSession
+      description: Use a future UTC time. Do not include the host in participantIds. Invite at least two eligible
+        partners abroad from different universities studying a related subject. Invitees receive room access only
+        after accepting.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ScheduleSessionRequest'
+            examples:
+              default:
+                value:
+                  title: Human–Computer Interaction
+                  subject: COMPUTER_SCIENCE
+                  description: Compare student app designs across countries.
+                  scheduledAt: '2030-12-25T09:00:00Z'
+                  durationMinutes: 60
+                  participantIds:
+                    - 5fb1d361-2322-593b-8314-9483d6ca4caf
+                    - 24d66e54-ac9e-50e4-902a-27c01916493b
+                  language: en
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ScheduleSessionResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      title: Human–Computer Interaction
+                      subject: COMPUTER_SCIENCE
+                      description: Compare student app designs across countries.
+                      scheduledAt: '2030-12-25T09:00:00Z'
+                      durationMinutes: 60
+                      language: en
+                      id: 569e6663-cb99-5804-a26d-0cf4444bc6cc
+                      hostId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                      status: SCHEDULED
+                      conversationId: 5f73f9c0-704e-5427-92fc-b2876b8a0bba
+                      participants:
+                        - userId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                          countryCode: TH
+                          status: ACCEPTED
+                        - userId: 5fb1d361-2322-593b-8314-9483d6ca4caf
+                          countryCode: JP
+                          status: INVITED
+                        - userId: 24d66e54-ac9e-50e4-902a-27c01916493b
+                          countryCode: BR
+                          status: INVITED
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /coil/sessions/{id}:
+    get:
+      tags:
+        - COIL
+      summary: Read the session and invitation statuses
+      operationId: getSession
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: 569e6663-cb99-5804-a26d-0cf4444bc6cc
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetSessionResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      title: Human–Computer Interaction
+                      subject: COMPUTER_SCIENCE
+                      description: Compare student app designs across countries.
+                      scheduledAt: '2030-12-25T09:00:00Z'
+                      durationMinutes: 60
+                      language: en
+                      id: 569e6663-cb99-5804-a26d-0cf4444bc6cc
+                      hostId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                      status: SCHEDULED
+                      conversationId: 5f73f9c0-704e-5427-92fc-b2876b8a0bba
+                      participants:
+                        - userId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                          countryCode: TH
+                          status: ACCEPTED
+                        - userId: 5fb1d361-2322-593b-8314-9483d6ca4caf
+                          countryCode: JP
+                          status: INVITED
+                        - userId: 24d66e54-ac9e-50e4-902a-27c01916493b
+                          countryCode: BR
+                          status: INVITED
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /coil/sessions/{id}/invitation:
+    patch:
+      tags:
+        - COIL
+      summary: Accept or decline your invitation
+      operationId: respondToSession
+      description: Return a null conversationId on decline. Knowing a room ID does not confer membership.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: 569e6663-cb99-5804-a26d-0cf4444bc6cc
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/InvitationDecision'
+            examples:
+              default:
+                value:
+                  action: ACCEPT
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RespondToSessionResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      sessionId: 569e6663-cb99-5804-a26d-0cf4444bc6cc
+                      userId: 5fb1d361-2322-593b-8314-9483d6ca4caf
+                      status: ACCEPTED
+                      conversationId: 5f73f9c0-704e-5427-92fc-b2876b8a0bba
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /coil/sessions/{id}/start:
+    post:
+      tags:
+        - COIL
+      summary: Start an eligible study session
+      operationId: startSession
+      description: Host only. Require the host and at least two accepted eligible international partners.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: 569e6663-cb99-5804-a26d-0cf4444bc6cc
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/StartSessionResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      title: Human–Computer Interaction
+                      subject: COMPUTER_SCIENCE
+                      description: Compare student app designs across countries.
+                      scheduledAt: '2030-12-25T09:00:00Z'
+                      durationMinutes: 60
+                      language: en
+                      id: 569e6663-cb99-5804-a26d-0cf4444bc6cc
+                      hostId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                      status: IN_PROGRESS
+                      conversationId: 5f73f9c0-704e-5427-92fc-b2876b8a0bba
+                      participants:
+                        - userId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                          countryCode: TH
+                          status: ACCEPTED
+                        - userId: 5fb1d361-2322-593b-8314-9483d6ca4caf
+                          countryCode: JP
+                          status: ACCEPTED
+                        - userId: 24d66e54-ac9e-50e4-902a-27c01916493b
+                          countryCode: BR
+                          status: ACCEPTED
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /coil/sessions/{id}/finish:
+    post:
+      tags:
+        - COIL
+      summary: Record the outcome and eligible rewards
+      operationId: finishSession
+      description: Host only. Check actual attendance and eligibility. Technical and conduct issues flag the session
+        without progress or rewards. Repeat finishes return 409 and do not grant duplicates. Only the claim endpoint
+        unlocks a reward.
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: 569e6663-cb99-5804-a26d-0cf4444bc6cc
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/FinishSessionRequest'
+            examples:
+              completed:
+                value:
+                  notes: Compared Thai, Japanese and Brazilian student apps.
+                  issueType: NONE
+              flagged:
+                value:
+                  issueType: TECHNICAL
+                  notes: Connection lost during the session.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FinishSessionResponse'
+              examples:
+                completed:
+                  value:
+                    success: true
+                    data:
+                      sessionId: 569e6663-cb99-5804-a26d-0cf4444bc6cc
+                      status: COMPLETED
+                      completedAt: '2030-12-25T10:00:00Z'
+                      progress:
+                        completedSessions: 1
+                        studyStreak: 1
+                        weeklyGoal: 3
+                        weeklyProgress: 1
+                      rewards:
+                        - type: STICKER_PACK
+                          id: c31a0efb-7723-5091-bccd-30d06d00e110
+                          name: COIL Crew
+                          status: CLAIMABLE
+                      suggestedFriends:
+                        - 5fb1d361-2322-593b-8314-9483d6ca4caf
+                        - 24d66e54-ac9e-50e4-902a-27c01916493b
+                flagged:
+                  value:
+                    success: true
+                    data:
+                      sessionId: 569e6663-cb99-5804-a26d-0cf4444bc6cc
+                      status: FLAGGED
+                      completedAt: '2030-12-25T10:00:00Z'
+                      progress:
+                        completedSessions: 0
+                        studyStreak: 0
+                        weeklyGoal: 3
+                        weeklyProgress: 0
+                      rewards: []
+                      suggestedFriends: []
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '409':
+          $ref: '#/components/responses/Error409'
+        '422':
+          $ref: '#/components/responses/Error422'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /users/me/progress:
+    get:
+      tags:
+        - COIL
+      summary: Read completed sessions, study streak and weekly goal
+      operationId: getProgress
+      description: Count clean completions in the last seven Bangkok calendar days for weeklyProgress.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GetProgressResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      completedSessions: 1
+                      studyStreak: 1
+                      weeklyGoal: 3
+                      weeklyProgress: 1
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /notifications:
+    get:
+      tags:
+        - Notifications
+      summary: List your notifications
+      operationId: listNotifications
+      parameters:
+        - $ref: '#/components/parameters/limit'
+        - $ref: '#/components/parameters/cursor'
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ListNotificationsResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      - id: c1f93a91-639c-5e09-bb36-ab6ff374c252
+                        type: FRIEND_REQUEST
+                        resourceId: 772e1298-3980-5dd6-8fc8-7234efcac592
+                        text: Ant sent you a friend request.
+                        createdAt: '2026-12-22T09:15:00Z'
+                        readAt: null
+                    meta:
+                      nextCursor: null
+                      hasMore: false
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /notifications/{id}:
+    patch:
+      tags:
+        - Notifications
+      summary: Mark your notification as read
+      operationId: readNotification
+      parameters:
+        - in: path
+          name: id
+          required: true
+          schema:
+            $ref: '#/components/schemas/Id'
+          example: c1f93a91-639c-5e09-bb36-ab6ff374c252
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ReadNotificationRequest'
+            examples:
+              default:
+                value:
+                  isRead: true
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReadNotificationResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      id: c1f93a91-639c-5e09-bb36-ab6ff374c252
+                      type: FRIEND_REQUEST
+                      resourceId: 772e1298-3980-5dd6-8fc8-7234efcac592
+                      text: Ant sent you a friend request.
+                      createdAt: '2026-12-22T09:15:00Z'
+                      readAt: '2026-12-22T09:16:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+  /reports:
+    post:
+      tags:
+        - Moderation
+      summary: Report a student, message or session
+      operationId: submitReport
+      description: Record a report only for content the caller can access. Do not disclose the reporter to the
+        target.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SubmitReportRequest'
+            examples:
+              default:
+                value:
+                  targetType: MESSAGE
+                  targetId: a61d56cb-92a6-5ff3-b108-a736196dcddc
+                  reason: OTHER
+                  details: Fictional test report for the moderation screen.
+      responses:
+        '201':
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubmitReportResponse'
+              examples:
+                default:
+                  value:
+                    success: true
+                    data:
+                      id: 66771238-d0f0-5cf4-ad24-33adfbe527ae
+                      status: RECEIVED
+                      createdAt: '2026-12-22T11:00:00Z'
+        '400':
+          $ref: '#/components/responses/Error400'
+        '401':
+          $ref: '#/components/responses/Error401'
+        '403':
+          $ref: '#/components/responses/Error403'
+        '404':
+          $ref: '#/components/responses/Error404'
+        '429':
+          $ref: '#/components/responses/Error429'
+        '500':
+          $ref: '#/components/responses/Error500'
+        '503':
+          $ref: '#/components/responses/Error503'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: Supabase Auth access token. Never include service credentials in a browser.
+  parameters:
+    limit:
+      name: limit
+      in: query
+      description: Maximum items. Defaults to 30 for message history and 20 otherwise.
+      schema:
+        type: integer
+        minimum: 1
+        maximum: 100
+    cursor:
+      name: cursor
+      in: query
+      description: Opaque nextCursor from the previous page. Omit on the first request.
+      schema:
+        type: string
+        minLength: 1
+  responses:
+    Error400:
+      description: VALIDATION_ERROR
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          examples:
+            VALIDATION_ERROR:
+              value:
+                success: false
+                error:
+                  code: VALIDATION_ERROR
+                  message: Check the request fields.
+    Error401:
+      description: AUTH_REQUIRED
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          examples:
+            AUTH_REQUIRED:
+              value:
+                success: false
+                error:
+                  code: AUTH_REQUIRED
+                  message: Sign in to continue.
+    Error403:
+      description: ACCESS_DENIED / STICKER_NOT_OWNED
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          examples:
+            ACCESS_DENIED:
+              value:
+                success: false
+                error:
+                  code: ACCESS_DENIED
+                  message: You do not have access to this resource.
+            STICKER_NOT_OWNED:
+              value:
+                success: false
+                error:
+                  code: STICKER_NOT_OWNED
+                  message: Unlock this sticker pack first.
+    Error404:
+      description: USER_NOT_FOUND / CONVERSATION_NOT_FOUND / NOT_FOUND
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          examples:
+            USER_NOT_FOUND:
+              value:
+                success: false
+                error:
+                  code: USER_NOT_FOUND
+                  message: Student unavailable.
+            CONVERSATION_NOT_FOUND:
+              value:
+                success: false
+                error:
+                  code: CONVERSATION_NOT_FOUND
+                  message: Conversation unavailable.
+            NOT_FOUND:
+              value:
+                success: false
+                error:
+                  code: NOT_FOUND
+                  message: Resource unavailable.
+    Error409:
+      description: ALREADY_FRIENDS / FRIEND_REQUEST_EXISTS / SESSION_ALREADY_COMPLETED / CONFLICT
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          examples:
+            ALREADY_FRIENDS:
+              value:
+                success: false
+                error:
+                  code: ALREADY_FRIENDS
+                  message: You are already friends.
+            FRIEND_REQUEST_EXISTS:
+              value:
+                success: false
+                error:
+                  code: FRIEND_REQUEST_EXISTS
+                  message: A friend request is already pending.
+            SESSION_ALREADY_COMPLETED:
+              value:
+                success: false
+                error:
+                  code: SESSION_ALREADY_COMPLETED
+                  message: This session has already finished.
+            CONFLICT:
+              value:
+                success: false
+                error:
+                  code: CONFLICT
+                  message: The action conflicts with the current state.
+    Error422:
+      description: INSUFFICIENT_PARTICIPANTS / INVALID_SESSION_TIME / INELIGIBLE
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          examples:
+            INSUFFICIENT_PARTICIPANTS:
+              value:
+                success: false
+                error:
+                  code: INSUFFICIENT_PARTICIPANTS
+                  message: Invite at least two eligible classmates.
+            INVALID_SESSION_TIME:
+              value:
+                success: false
+                error:
+                  code: INVALID_SESSION_TIME
+                  message: Choose a future date and time.
+            INELIGIBLE:
+              value:
+                success: false
+                error:
+                  code: INELIGIBLE
+                  message: The requirements have not been met.
+    Error429:
+      description: RATE_LIMIT_EXCEEDED
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          examples:
+            RATE_LIMIT_EXCEEDED:
+              value:
+                success: false
+                error:
+                  code: RATE_LIMIT_EXCEEDED
+                  message: Wait a moment before trying again.
+    Error500:
+      description: INTERNAL_ERROR
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          examples:
+            INTERNAL_ERROR:
+              value:
+                success: false
+                error:
+                  code: INTERNAL_ERROR
+                  message: Something went wrong. Please try again.
+    Error503:
+      description: SERVICE_UNAVAILABLE
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ApiError'
+          examples:
+            SERVICE_UNAVAILABLE:
+              value:
+                success: false
+                error:
+                  code: SERVICE_UNAVAILABLE
+                  message: The service is temporarily unavailable.
+  schemas:
+    Id:
+      type: string
+      format: uuid
+    UtcTime:
+      type: string
+      format: date-time
+      pattern: Z$
+    HttpsUrl:
+      type: string
+      format: uri
+      pattern: ^https://
+    CountryCode:
+      type: string
+      minLength: 1
+      pattern: ^[A-Z]{2}$
+    LanguageCode:
+      type: string
+      minLength: 1
+      pattern: ^[a-z]{2}$
+    ApiError:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - error
+      properties:
+        success:
+          const: false
+        error:
+          type: object
+          additionalProperties: false
+          required:
+            - code
+            - message
+          properties:
+            code:
+              type: string
+              enum:
+                - VALIDATION_ERROR
+                - AUTH_REQUIRED
+                - ACCESS_DENIED
+                - STICKER_NOT_OWNED
+                - USER_NOT_FOUND
+                - CONVERSATION_NOT_FOUND
+                - NOT_FOUND
+                - ALREADY_FRIENDS
+                - FRIEND_REQUEST_EXISTS
+                - SESSION_ALREADY_COMPLETED
+                - CONFLICT
+                - INSUFFICIENT_PARTICIPANTS
+                - INVALID_SESSION_TIME
+                - INELIGIBLE
+                - RATE_LIMIT_EXCEEDED
+                - INTERNAL_ERROR
+                - SERVICE_UNAVAILABLE
+            message:
+              type: string
+              minLength: 1
+    PageInfo:
+      type: object
+      additionalProperties: false
+      required:
+        - nextCursor
+        - hasMore
+      properties:
+        nextCursor:
+          anyOf:
+            - type: string
+              minLength: 1
+            - type: 'null'
+        hasMore:
+          type: boolean
+    Student:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - nickname
+        - avatarUrl
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        nickname:
+          type: string
+          minLength: 1
+          maxLength: 28
+        avatarUrl:
+          anyOf:
+            - $ref: '#/components/schemas/HttpsUrl'
+            - type: 'null'
+    University:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - name
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          type: string
+          minLength: 1
+    Program:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - faculty
+        - track
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          type: string
+          minLength: 1
+        faculty:
+          type: string
+          minLength: 1
+        track:
+          type: string
+          enum:
+            - THAI
+            - INTERNATIONAL
+    MyProfile:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - username
+        - nickname
+        - avatarUrl
+        - bio
+        - university
+        - program
+        - academicYear
+        - countryCode
+        - nativeLanguages
+        - learningLanguages
+        - interests
+        - verificationStatus
+        - createdAt
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        username:
+          type: string
+          minLength: 3
+          maxLength: 30
+          pattern: ^[a-z0-9_]+$
+        nickname:
+          type: string
+          minLength: 1
+          maxLength: 28
+        avatarUrl:
+          anyOf:
+            - $ref: '#/components/schemas/HttpsUrl'
+            - type: 'null'
+        bio:
+          type: string
+          minLength: 0
+          maxLength: 300
+        university:
+          $ref: '#/components/schemas/University'
+        program:
+          $ref: '#/components/schemas/Program'
+        academicYear:
+          type: integer
+          minimum: 1
+          maximum: 6
+        countryCode:
+          $ref: '#/components/schemas/CountryCode'
+        nativeLanguages:
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageCode'
+          minItems: 1
+          uniqueItems: true
+        learningLanguages:
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageCode'
+          minItems: 1
+          uniqueItems: true
+        interests:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 40
+          minItems: 1
+          maxItems: 3
+          uniqueItems: true
+        verificationStatus:
+          type: string
+          enum:
+            - UNVERIFIED
+            - PENDING
+            - VERIFIED
+        createdAt:
+          $ref: '#/components/schemas/UtcTime'
+    CreateProfileRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - username
+        - nickname
+        - universityId
+        - programId
+        - academicYear
+        - countryCode
+        - nativeLanguages
+        - learningLanguages
+        - interests
+      properties:
+        username:
+          type: string
+          minLength: 3
+          maxLength: 30
+          pattern: ^[a-z0-9_]+$
+        nickname:
+          type: string
+          minLength: 1
+          maxLength: 28
+        universityId:
+          $ref: '#/components/schemas/Id'
+        programId:
+          $ref: '#/components/schemas/Id'
+        academicYear:
+          type: integer
+          minimum: 1
+          maximum: 6
+        countryCode:
+          $ref: '#/components/schemas/CountryCode'
+        nativeLanguages:
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageCode'
+          minItems: 1
+          uniqueItems: true
+        learningLanguages:
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageCode'
+          minItems: 1
+          uniqueItems: true
+        interests:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 40
+          minItems: 1
+          maxItems: 3
+          uniqueItems: true
+    CreateProfileResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/MyProfile'
+    GetMeResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/MyProfile'
+    UpdateMeRequest:
+      type: object
+      additionalProperties: false
+      required: []
+      properties:
+        nickname:
+          type: string
+          minLength: 1
+          maxLength: 28
+        universityId:
+          $ref: '#/components/schemas/Id'
+        programId:
+          $ref: '#/components/schemas/Id'
+        academicYear:
+          type: integer
+          minimum: 1
+          maximum: 6
+        countryCode:
+          $ref: '#/components/schemas/CountryCode'
+        nativeLanguages:
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageCode'
+          minItems: 1
+          uniqueItems: true
+        learningLanguages:
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageCode'
+          minItems: 1
+          uniqueItems: true
+        interests:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 40
+          minItems: 1
+          maxItems: 3
+          uniqueItems: true
+        bio:
+          type: string
+          minLength: 0
+          maxLength: 300
+      minProperties: 1
+    UpdateMeResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/MyProfile'
+    PublicProfile:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - username
+        - nickname
+        - avatarUrl
+        - bio
+        - university
+        - countryCode
+        - interests
+        - relationship
+        - statistics
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        username:
+          type: string
+          minLength: 3
+          maxLength: 30
+          pattern: ^[a-z0-9_]+$
+        nickname:
+          type: string
+          minLength: 1
+          maxLength: 28
+        avatarUrl:
+          anyOf:
+            - $ref: '#/components/schemas/HttpsUrl'
+            - type: 'null'
+        bio:
+          type: string
+          minLength: 0
+          maxLength: 300
+        university:
+          $ref: '#/components/schemas/University'
+        countryCode:
+          $ref: '#/components/schemas/CountryCode'
+        interests:
+          type: array
+          items:
+            type: string
+            minLength: 1
+            maxLength: 40
+          minItems: 1
+          maxItems: 3
+          uniqueItems: true
+        relationship:
+          type: object
+          additionalProperties: false
+          required:
+            - status
+            - mutualFriendCount
+          properties:
+            status:
+              type: string
+              enum:
+                - NONE
+                - REQUEST_SENT
+                - REQUEST_RECEIVED
+                - FRIENDS
+                - BLOCKED
+            mutualFriendCount:
+              type: integer
+              minimum: 0
+        statistics:
+          type: object
+          additionalProperties: false
+          required:
+            - completedSessions
+            - studyStreak
+          properties:
+            completedSessions:
+              type: integer
+              minimum: 0
+            studyStreak:
+              type: integer
+              minimum: 0
+    GetStudentResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/PublicProfile'
+    SearchStudentsResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+        - meta
+      properties:
+        success:
+          const: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Student'
+          minItems: 0
+        meta:
+          $ref: '#/components/schemas/PageInfo'
+    ListUniversitiesResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+        - meta
+      properties:
+        success:
+          const: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/University'
+          minItems: 0
+        meta:
+          $ref: '#/components/schemas/PageInfo'
+    ListProgramsResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+        - meta
+      properties:
+        success:
+          const: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Program'
+          minItems: 0
+        meta:
+          $ref: '#/components/schemas/PageInfo'
+    FriendRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - requesterId
+        - recipientId
+        - status
+        - createdAt
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        requesterId:
+          $ref: '#/components/schemas/Id'
+        recipientId:
+          $ref: '#/components/schemas/Id'
+        status:
+          type: string
+          enum:
+            - PENDING
+            - ACCEPTED
+            - DECLINED
+            - CANCELLED
+        createdAt:
+          $ref: '#/components/schemas/UtcTime'
+    RequestFriendRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - recipientId
+        - source
+      properties:
+        recipientId:
+          $ref: '#/components/schemas/Id'
+        source:
+          type: string
+          enum:
+            - USERNAME_SEARCH
+            - COIL_SESSION
+            - LANGUAGE_EXCHANGE
+            - CAMPUS_EVENT
+            - QR_CODE
+            - MUTUAL_FRIEND
+        sourceId:
+          $ref: '#/components/schemas/Id'
+        message:
+          type: string
+          minLength: 1
+          maxLength: 300
+      if:
+        properties:
+          source:
+            type: string
+            enum:
+              - COIL_SESSION
+              - LANGUAGE_EXCHANGE
+              - CAMPUS_EVENT
+      then:
+        required:
+          - sourceId
+    RequestFriendResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/FriendRequest'
+    PendingFriendRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - requester
+        - recipient
+        - source
+        - status
+        - createdAt
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        requester:
+          $ref: '#/components/schemas/Student'
+        recipient:
+          $ref: '#/components/schemas/Student'
+        source:
+          type: string
+          enum:
+            - USERNAME_SEARCH
+            - COIL_SESSION
+            - LANGUAGE_EXCHANGE
+            - CAMPUS_EVENT
+            - QR_CODE
+            - MUTUAL_FRIEND
+        sourceId:
+          $ref: '#/components/schemas/Id'
+        message:
+          type: string
+          minLength: 1
+          maxLength: 300
+        status:
+          const: PENDING
+        createdAt:
+          $ref: '#/components/schemas/UtcTime'
+    ListFriendRequestsResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+        - meta
+      properties:
+        success:
+          const: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/PendingFriendRequest'
+          minItems: 0
+        meta:
+          $ref: '#/components/schemas/PageInfo'
+    FriendDecision:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required:
+            - requestId
+            - friendshipId
+            - status
+            - acceptedAt
+          properties:
+            requestId:
+              $ref: '#/components/schemas/Id'
+            friendshipId:
+              $ref: '#/components/schemas/Id'
+            status:
+              const: ACCEPTED
+            acceptedAt:
+              $ref: '#/components/schemas/UtcTime'
+        - type: object
+          additionalProperties: false
+          required:
+            - requestId
+            - status
+          properties:
+            requestId:
+              $ref: '#/components/schemas/Id'
+            status:
+              type: string
+              enum:
+                - DECLINED
+                - CANCELLED
+    RespondToFriendRequestRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - action
+      properties:
+        action:
+          type: string
+          enum:
+            - ACCEPT
+            - DECLINE
+            - CANCEL
+    RespondToFriendRequestResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/FriendDecision'
+    Friend:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - nickname
+        - avatarUrl
+        - countryCode
+        - universityName
+        - presence
+        - friendSince
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        nickname:
+          type: string
+          minLength: 1
+          maxLength: 28
+        avatarUrl:
+          anyOf:
+            - $ref: '#/components/schemas/HttpsUrl'
+            - type: 'null'
+        countryCode:
+          $ref: '#/components/schemas/CountryCode'
+        universityName:
+          type: string
+          minLength: 1
+        presence:
+          type: string
+          enum:
+            - ONLINE
+            - OFFLINE
+            - HIDDEN
+        friendSince:
+          $ref: '#/components/schemas/UtcTime'
+    ListFriendsResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+        - meta
+      properties:
+        success:
+          const: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Friend'
+          minItems: 0
+        meta:
+          $ref: '#/components/schemas/PageInfo'
+    Block:
+      type: object
+      additionalProperties: false
+      required:
+        - userId
+        - blockedAt
+      properties:
+        userId:
+          $ref: '#/components/schemas/Id'
+        blockedAt:
+          $ref: '#/components/schemas/UtcTime'
+    ListBlocksResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+        - meta
+      properties:
+        success:
+          const: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Block'
+          minItems: 0
+        meta:
+          $ref: '#/components/schemas/PageInfo'
+    BlockStudentRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - userId
+      properties:
+        userId:
+          $ref: '#/components/schemas/Id'
+    BlockStudentResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/Block'
+    Conversation:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - type
+        - participants
+        - createdAt
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        type:
+          type: string
+          enum:
+            - DIRECT
+            - GROUP
+            - COIL
+            - LANGUAGE_EXCHANGE
+        participants:
+          type: array
+          items:
+            $ref: '#/components/schemas/Student'
+          minItems: 1
+        createdAt:
+          $ref: '#/components/schemas/UtcTime'
+    OpenConversationRequest:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required:
+            - type
+            - participantIds
+          properties:
+            type:
+              const: DIRECT
+            participantIds:
+              type: array
+              items:
+                $ref: '#/components/schemas/Id'
+              minItems: 1
+              maxItems: 1
+        - type: object
+          additionalProperties: false
+          required:
+            - type
+            - displayName
+            - participantIds
+          properties:
+            type:
+              const: GROUP
+            displayName:
+              type: string
+              minLength: 1
+              maxLength: 100
+            participantIds:
+              type: array
+              items:
+                $ref: '#/components/schemas/Id'
+              minItems: 2
+              uniqueItems: true
+    OpenConversationResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/Conversation'
+    GetConversationResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/Conversation'
+    InboxItem:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - type
+        - displayName
+        - avatarUrl
+        - participantCount
+        - lastMessage
+        - unreadCount
+        - isMuted
+        - isPinned
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        type:
+          type: string
+          enum:
+            - DIRECT
+            - GROUP
+            - COIL
+            - LANGUAGE_EXCHANGE
+        displayName:
+          type: string
+          minLength: 1
+        avatarUrl:
+          anyOf:
+            - $ref: '#/components/schemas/HttpsUrl'
+            - type: 'null'
+        participantCount:
+          type: integer
+          minimum: 1
+        lastMessage:
+          anyOf:
+            - type: object
+              additionalProperties: false
+              required:
+                - type
+                - text
+                - senderId
+                - sentAt
+              properties:
+                type:
+                  type: string
+                  enum:
+                    - TEXT
+                    - STICKER
+                    - SYSTEM
+                    - DELETED
+                text:
+                  anyOf:
+                    - type: string
+                      minLength: 1
+                    - type: 'null'
+                senderId:
+                  anyOf:
+                    - $ref: '#/components/schemas/Id'
+                    - type: 'null'
+                sentAt:
+                  $ref: '#/components/schemas/UtcTime'
+            - type: 'null'
+        unreadCount:
+          type: integer
+          minimum: 0
+        isMuted:
+          type: boolean
+        isPinned:
+          type: boolean
+    ListConversationsResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+        - meta
+      properties:
+        success:
+          const: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/InboxItem'
+          minItems: 0
+        meta:
+          $ref: '#/components/schemas/PageInfo'
+    Sticker:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - text
+        - emoji
+        - assetUrl
+        - animated
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          type: string
+          minLength: 1
+        text:
+          type: string
+          minLength: 1
+        emoji:
+          type: string
+          minLength: 1
+        assetUrl:
+          $ref: '#/components/schemas/HttpsUrl'
+        animated:
+          type: boolean
+    Reaction:
+      type: object
+      additionalProperties: false
+      required:
+        - emoji
+        - count
+        - reactedByMe
+      properties:
+        emoji:
+          type: string
+          minLength: 1
+          maxLength: 32
+        count:
+          type: integer
+          minimum: 1
+        reactedByMe:
+          type: boolean
+    ReactionSummary:
+      type: object
+      additionalProperties: false
+      required:
+        - messageId
+        - reactions
+      properties:
+        messageId:
+          $ref: '#/components/schemas/Id'
+        reactions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Reaction'
+          minItems: 0
+    Message:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required:
+            - id
+            - clientMessageId
+            - conversationId
+            - senderId
+            - sequence
+            - replyToId
+            - sentAt
+            - editedAt
+            - reactions
+            - type
+            - text
+            - sticker
+          properties:
+            id:
+              $ref: '#/components/schemas/Id'
+            clientMessageId:
+              $ref: '#/components/schemas/Id'
+            conversationId:
+              $ref: '#/components/schemas/Id'
+            senderId:
+              $ref: '#/components/schemas/Id'
+            sequence:
+              type: integer
+              minimum: 1
+            replyToId:
+              anyOf:
+                - $ref: '#/components/schemas/Id'
+                - type: 'null'
+            sentAt:
+              $ref: '#/components/schemas/UtcTime'
+            editedAt:
+              anyOf:
+                - $ref: '#/components/schemas/UtcTime'
+                - type: 'null'
+            reactions:
+              type: array
+              items:
+                $ref: '#/components/schemas/Reaction'
+              minItems: 0
+            type:
+              const: TEXT
+            text:
+              type: string
+              minLength: 1
+              maxLength: 4000
+            sticker:
+              const: null
+        - type: object
+          additionalProperties: false
+          required:
+            - id
+            - clientMessageId
+            - conversationId
+            - senderId
+            - sequence
+            - replyToId
+            - sentAt
+            - editedAt
+            - reactions
+            - type
+            - text
+            - sticker
+          properties:
+            id:
+              $ref: '#/components/schemas/Id'
+            clientMessageId:
+              $ref: '#/components/schemas/Id'
+            conversationId:
+              $ref: '#/components/schemas/Id'
+            senderId:
+              $ref: '#/components/schemas/Id'
+            sequence:
+              type: integer
+              minimum: 1
+            replyToId:
+              anyOf:
+                - $ref: '#/components/schemas/Id'
+                - type: 'null'
+            sentAt:
+              $ref: '#/components/schemas/UtcTime'
+            editedAt:
+              anyOf:
+                - $ref: '#/components/schemas/UtcTime'
+                - type: 'null'
+            reactions:
+              type: array
+              items:
+                $ref: '#/components/schemas/Reaction'
+              minItems: 0
+            type:
+              const: STICKER
+            text:
+              const: null
+            sticker:
+              $ref: '#/components/schemas/Sticker'
+        - type: object
+          additionalProperties: false
+          required:
+            - id
+            - clientMessageId
+            - conversationId
+            - senderId
+            - sequence
+            - replyToId
+            - sentAt
+            - editedAt
+            - reactions
+            - type
+            - text
+            - sticker
+          properties:
+            id:
+              $ref: '#/components/schemas/Id'
+            clientMessageId:
+              const: null
+            conversationId:
+              $ref: '#/components/schemas/Id'
+            senderId:
+              const: null
+            sequence:
+              type: integer
+              minimum: 1
+            replyToId:
+              anyOf:
+                - $ref: '#/components/schemas/Id'
+                - type: 'null'
+            sentAt:
+              $ref: '#/components/schemas/UtcTime'
+            editedAt:
+              anyOf:
+                - $ref: '#/components/schemas/UtcTime'
+                - type: 'null'
+            reactions:
+              type: array
+              items:
+                $ref: '#/components/schemas/Reaction'
+              minItems: 0
+            type:
+              const: SYSTEM
+            text:
+              type: string
+              minLength: 1
+            sticker:
+              const: null
+        - type: object
+          additionalProperties: false
+          required:
+            - id
+            - clientMessageId
+            - conversationId
+            - senderId
+            - sequence
+            - replyToId
+            - sentAt
+            - editedAt
+            - reactions
+            - type
+            - text
+            - sticker
+          properties:
+            id:
+              $ref: '#/components/schemas/Id'
+            clientMessageId:
+              $ref: '#/components/schemas/Id'
+            conversationId:
+              $ref: '#/components/schemas/Id'
+            senderId:
+              $ref: '#/components/schemas/Id'
+            sequence:
+              type: integer
+              minimum: 1
+            replyToId:
+              anyOf:
+                - $ref: '#/components/schemas/Id'
+                - type: 'null'
+            sentAt:
+              $ref: '#/components/schemas/UtcTime'
+            editedAt:
+              anyOf:
+                - $ref: '#/components/schemas/UtcTime'
+                - type: 'null'
+            reactions:
+              type: array
+              items:
+                $ref: '#/components/schemas/Reaction'
+              minItems: 0
+            type:
+              const: DELETED
+            text:
+              const: null
+            sticker:
+              const: null
+    SendMessageRequest:
+      oneOf:
+        - type: object
+          additionalProperties: false
+          required:
+            - clientMessageId
+            - type
+            - text
+          properties:
+            clientMessageId:
+              $ref: '#/components/schemas/Id'
+            type:
+              const: TEXT
+            text:
+              type: string
+              minLength: 1
+              maxLength: 4000
+            replyToId:
+              anyOf:
+                - $ref: '#/components/schemas/Id'
+                - type: 'null'
+        - type: object
+          additionalProperties: false
+          required:
+            - clientMessageId
+            - type
+            - stickerId
+          properties:
+            clientMessageId:
+              $ref: '#/components/schemas/Id'
+            type:
+              const: STICKER
+            stickerId:
+              $ref: '#/components/schemas/Id'
+            replyToId:
+              anyOf:
+                - $ref: '#/components/schemas/Id'
+                - type: 'null'
+    SendMessageResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/Message'
+    ListMessagesResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+        - meta
+      properties:
+        success:
+          const: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Message'
+          minItems: 0
+        meta:
+          $ref: '#/components/schemas/PageInfo'
+    EditMessageRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - text
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 4000
+    EditMessageResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/Message'
+    SetReactionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - emoji
+      properties:
+        emoji:
+          type: string
+          minLength: 1
+          maxLength: 32
+    SetReactionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/ReactionSummary'
+    ReadPosition:
+      type: object
+      additionalProperties: false
+      required:
+        - conversationId
+        - lastReadSequence
+        - unreadCount
+        - readAt
+      properties:
+        conversationId:
+          $ref: '#/components/schemas/Id'
+        lastReadSequence:
+          type: integer
+          minimum: 0
+        unreadCount:
+          type: integer
+          minimum: 0
+        readAt:
+          $ref: '#/components/schemas/UtcTime'
+    MarkReadRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - lastReadMessageId
+      properties:
+        lastReadMessageId:
+          $ref: '#/components/schemas/Id'
+    MarkReadResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/ReadPosition'
+    StickerPack:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - description
+        - coverUrl
+        - stickerCount
+        - unlockType
+        - isOwned
+        - requirement
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          type: string
+          minLength: 1
+        description:
+          type: string
+          minLength: 1
+        coverUrl:
+          $ref: '#/components/schemas/HttpsUrl'
+        stickerCount:
+          type: integer
+          minimum: 0
+        unlockType:
+          type: string
+          enum:
+            - FREE
+            - COIL_COMPLETION
+            - STUDY_STREAK
+            - LANGUAGE_EXCHANGE
+            - CAMPUS_EVENT
+            - REFERRAL
+        isOwned:
+          type: boolean
+        requirement:
+          anyOf:
+            - type: object
+              additionalProperties: false
+              required:
+                - target
+                - progress
+              properties:
+                target:
+                  type: integer
+                  minimum: 1
+                progress:
+                  type: integer
+                  minimum: 0
+            - type: 'null'
+    ListStickerPacksResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+        - meta
+      properties:
+        success:
+          const: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/StickerPack'
+          minItems: 0
+        meta:
+          $ref: '#/components/schemas/PageInfo'
+    StickerPackDetail:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - name
+        - description
+        - coverUrl
+        - stickerCount
+        - unlockType
+        - isOwned
+        - requirement
+        - stickers
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          type: string
+          minLength: 1
+        description:
+          type: string
+          minLength: 1
+        coverUrl:
+          $ref: '#/components/schemas/HttpsUrl'
+        stickerCount:
+          type: integer
+          minimum: 0
+        unlockType:
+          type: string
+          enum:
+            - FREE
+            - COIL_COMPLETION
+            - STUDY_STREAK
+            - LANGUAGE_EXCHANGE
+            - CAMPUS_EVENT
+            - REFERRAL
+        isOwned:
+          type: boolean
+        requirement:
+          anyOf:
+            - type: object
+              additionalProperties: false
+              required:
+                - target
+                - progress
+              properties:
+                target:
+                  type: integer
+                  minimum: 1
+                progress:
+                  type: integer
+                  minimum: 0
+            - type: 'null'
+        stickers:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sticker'
+          minItems: 0
+    GetStickerPackResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/StickerPackDetail'
+    ListOwnedPacksResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+        - meta
+      properties:
+        success:
+          const: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/StickerPack'
+          minItems: 0
+        meta:
+          $ref: '#/components/schemas/PageInfo'
+    ClaimStickerPackResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/StickerPack'
+    ListRecentStickersResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+        - meta
+      properties:
+        success:
+          const: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Sticker'
+          minItems: 0
+        meta:
+          $ref: '#/components/schemas/PageInfo'
+    Match:
+      type: object
+      additionalProperties: false
+      required:
+        - userId
+        - nickname
+        - countryCode
+        - universityName
+        - nativeLanguages
+        - learningLanguages
+        - sharedInterests
+        - matchScore
+        - matchReasons
+      properties:
+        userId:
+          $ref: '#/components/schemas/Id'
+        nickname:
+          type: string
+          minLength: 1
+          maxLength: 28
+        countryCode:
+          $ref: '#/components/schemas/CountryCode'
+        universityName:
+          type: string
+          minLength: 1
+        nativeLanguages:
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageCode'
+          minItems: 1
+          uniqueItems: true
+        learningLanguages:
+          type: array
+          items:
+            $ref: '#/components/schemas/LanguageCode'
+          minItems: 1
+          uniqueItems: true
+        sharedInterests:
+          type: array
+          items:
+            type: string
+            minLength: 1
+          minItems: 0
+        matchScore:
+          type: integer
+          minimum: 0
+          maximum: 100
+        matchReasons:
+          type: array
+          items:
+            type: string
+            enum:
+              - COMPLEMENTARY_LANGUAGES
+              - SHARED_INTERESTS
+              - SIMILAR_ACADEMIC_FIELD
+              - SCHEDULE_COMPATIBILITY
+              - TIMEZONE_COMPATIBILITY
+          minItems: 0
+    ListMatchesResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+        - meta
+      properties:
+        success:
+          const: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Match'
+          minItems: 0
+        meta:
+          $ref: '#/components/schemas/PageInfo'
+    Exchange:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - requesterId
+        - partnerId
+        - offeredLanguage
+        - requestedLanguage
+        - status
+        - conversationId
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        requesterId:
+          $ref: '#/components/schemas/Id'
+        partnerId:
+          $ref: '#/components/schemas/Id'
+        offeredLanguage:
+          $ref: '#/components/schemas/LanguageCode'
+        requestedLanguage:
+          $ref: '#/components/schemas/LanguageCode'
+        status:
+          type: string
+          enum:
+            - PENDING
+            - ACCEPTED
+            - DECLINED
+        conversationId:
+          anyOf:
+            - $ref: '#/components/schemas/Id'
+            - type: 'null'
+    InvitationDecision:
+      type: object
+      additionalProperties: false
+      required:
+        - action
+      properties:
+        action:
+          type: string
+          enum:
+            - ACCEPT
+            - DECLINE
+    RequestExchangeRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - partnerId
+        - offeredLanguage
+        - requestedLanguage
+      properties:
+        partnerId:
+          $ref: '#/components/schemas/Id'
+        offeredLanguage:
+          $ref: '#/components/schemas/LanguageCode'
+        requestedLanguage:
+          $ref: '#/components/schemas/LanguageCode'
+        message:
+          type: string
+          minLength: 1
+          maxLength: 300
+    RequestExchangeResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/Exchange'
+    RespondToExchangeResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/Exchange'
+    Participant:
+      type: object
+      additionalProperties: false
+      required:
+        - userId
+        - countryCode
+        - status
+      properties:
+        userId:
+          $ref: '#/components/schemas/Id'
+        countryCode:
+          $ref: '#/components/schemas/CountryCode'
+        status:
+          type: string
+          enum:
+            - INVITED
+            - ACCEPTED
+            - DECLINED
+    Session:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - hostId
+        - title
+        - subject
+        - description
+        - scheduledAt
+        - durationMinutes
+        - language
+        - status
+        - conversationId
+        - participants
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        hostId:
+          $ref: '#/components/schemas/Id'
+        title:
+          type: string
+          minLength: 1
+          maxLength: 72
+        subject:
+          type: string
+          minLength: 1
+          maxLength: 80
+        description:
+          type: string
+          minLength: 0
+          maxLength: 1000
+        scheduledAt:
+          $ref: '#/components/schemas/UtcTime'
+        durationMinutes:
+          type: integer
+          minimum: 1
+        language:
+          $ref: '#/components/schemas/LanguageCode'
+        status:
+          type: string
+          enum:
+            - SCHEDULED
+            - IN_PROGRESS
+            - COMPLETED
+            - FLAGGED
+        conversationId:
+          $ref: '#/components/schemas/Id'
+        participants:
+          type: array
+          items:
+            $ref: '#/components/schemas/Participant'
+          minItems: 3
+    ListSessionsResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+        - meta
+      properties:
+        success:
+          const: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Session'
+          minItems: 0
+        meta:
+          $ref: '#/components/schemas/PageInfo'
+    ScheduleSessionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - title
+        - subject
+        - description
+        - scheduledAt
+        - durationMinutes
+        - language
+        - participantIds
+      properties:
+        title:
+          type: string
+          minLength: 1
+          maxLength: 72
+        subject:
+          type: string
+          minLength: 1
+          maxLength: 80
+        description:
+          type: string
+          minLength: 0
+          maxLength: 1000
+        scheduledAt:
+          $ref: '#/components/schemas/UtcTime'
+        durationMinutes:
+          type: integer
+          minimum: 1
+        language:
+          $ref: '#/components/schemas/LanguageCode'
+        participantIds:
+          type: array
+          items:
+            $ref: '#/components/schemas/Id'
+          minItems: 2
+          uniqueItems: true
+    ScheduleSessionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/Session'
+    GetSessionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/Session'
+    RespondToSessionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          type: object
+          additionalProperties: false
+          required:
+            - sessionId
+            - userId
+            - status
+            - conversationId
+          properties:
+            sessionId:
+              $ref: '#/components/schemas/Id'
+            userId:
+              $ref: '#/components/schemas/Id'
+            status:
+              type: string
+              enum:
+                - ACCEPTED
+                - DECLINED
+            conversationId:
+              anyOf:
+                - $ref: '#/components/schemas/Id'
+                - type: 'null'
+    StartSessionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/Session'
+    Progress:
+      type: object
+      additionalProperties: false
+      required:
+        - completedSessions
+        - studyStreak
+        - weeklyGoal
+        - weeklyProgress
+      properties:
+        completedSessions:
+          type: integer
+          minimum: 0
+        studyStreak:
+          type: integer
+          minimum: 0
+        weeklyGoal:
+          type: integer
+          minimum: 1
+        weeklyProgress:
+          type: integer
+          minimum: 0
+    Reward:
+      type: object
+      additionalProperties: false
+      required:
+        - type
+        - id
+        - name
+        - status
+      properties:
+        type:
+          const: STICKER_PACK
+        id:
+          $ref: '#/components/schemas/Id'
+        name:
+          type: string
+          minLength: 1
+        status:
+          const: CLAIMABLE
+    SessionResult:
+      type: object
+      additionalProperties: false
+      required:
+        - sessionId
+        - status
+        - completedAt
+        - progress
+        - rewards
+        - suggestedFriends
+      properties:
+        sessionId:
+          $ref: '#/components/schemas/Id'
+        status:
+          type: string
+          enum:
+            - COMPLETED
+            - FLAGGED
+        completedAt:
+          $ref: '#/components/schemas/UtcTime'
+        progress:
+          $ref: '#/components/schemas/Progress'
+        rewards:
+          type: array
+          items:
+            $ref: '#/components/schemas/Reward'
+          minItems: 0
+        suggestedFriends:
+          type: array
+          items:
+            $ref: '#/components/schemas/Id'
+          minItems: 0
+    FinishSessionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - issueType
+      properties:
+        notes:
+          type: string
+          minLength: 0
+          maxLength: 750
+        issueType:
+          type: string
+          enum:
+            - NONE
+            - TECHNICAL
+            - CONDUCT
+    FinishSessionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/SessionResult'
+    GetProgressResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/Progress'
+    Notification:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - type
+        - resourceId
+        - text
+        - createdAt
+        - readAt
+      properties:
+        id:
+          $ref: '#/components/schemas/Id'
+        type:
+          type: string
+          enum:
+            - FRIEND_REQUEST
+            - FRIEND_ACCEPTED
+            - EXCHANGE_REQUEST
+            - EXCHANGE_ACCEPTED
+            - COIL_INVITATION
+            - STICKER_UNLOCKED
+            - MESSAGE
+        resourceId:
+          $ref: '#/components/schemas/Id'
+        text:
+          type: string
+          minLength: 1
+        createdAt:
+          $ref: '#/components/schemas/UtcTime'
+        readAt:
+          anyOf:
+            - $ref: '#/components/schemas/UtcTime'
+            - type: 'null'
+    ListNotificationsResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+        - meta
+      properties:
+        success:
+          const: true
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/Notification'
+          minItems: 0
+        meta:
+          $ref: '#/components/schemas/PageInfo'
+    ReadNotificationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - isRead
+      properties:
+        isRead:
+          const: true
+    ReadNotificationResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          $ref: '#/components/schemas/Notification'
+    SubmitReportRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - targetType
+        - targetId
+        - reason
+      properties:
+        targetType:
+          type: string
+          enum:
+            - USER
+            - MESSAGE
+            - COIL_SESSION
+        targetId:
+          $ref: '#/components/schemas/Id'
+        reason:
+          type: string
+          enum:
+            - SPAM
+            - HARASSMENT
+            - IMPERSONATION
+            - OTHER
+        details:
+          type: string
+          minLength: 1
+          maxLength: 1000
+    SubmitReportResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - success
+        - data
+      properties:
+        success:
+          const: true
+        data:
+          type: object
+          additionalProperties: false
+          required:
+            - id
+            - status
+            - createdAt
+          properties:
+            id:
+              $ref: '#/components/schemas/Id'
+            status:
+              const: RECEIVED
+            createdAt:
+              $ref: '#/components/schemas/UtcTime'
+    FriendRequestedEvent:
+      type: object
+      additionalProperties: false
+      required:
+        - event
+        - timestamp
+        - data
+        - eventId
+      properties:
+        event:
+          const: friend.requested
+        timestamp:
+          $ref: '#/components/schemas/UtcTime'
+        data:
+          $ref: '#/components/schemas/FriendRequest'
+        eventId:
+          $ref: '#/components/schemas/Id'
+      examples:
+        - event: friend.requested
+          timestamp: '2026-12-22T09:15:00Z'
+          data:
+            id: 772e1298-3980-5dd6-8fc8-7234efcac592
+            requesterId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+            recipientId: 00af9062-e83d-5b86-a25e-a26685c26f0d
+            status: PENDING
+            createdAt: '2026-12-22T09:15:00Z'
+          eventId: cf096374-ced8-5dca-a730-853ef61f885e
+    FriendAcceptedEvent:
+      type: object
+      additionalProperties: false
+      required:
+        - event
+        - timestamp
+        - data
+        - eventId
+      properties:
+        event:
+          const: friend.accepted
+        timestamp:
+          $ref: '#/components/schemas/UtcTime'
+        data:
+          type: object
+          additionalProperties: false
+          required:
+            - requestId
+            - friendshipId
+            - status
+            - acceptedAt
+          properties:
+            requestId:
+              $ref: '#/components/schemas/Id'
+            friendshipId:
+              $ref: '#/components/schemas/Id'
+            status:
+              const: ACCEPTED
+            acceptedAt:
+              $ref: '#/components/schemas/UtcTime'
+        eventId:
+          $ref: '#/components/schemas/Id'
+      examples:
+        - event: friend.accepted
+          timestamp: '2026-12-22T09:17:00Z'
+          data:
+            requestId: 772e1298-3980-5dd6-8fc8-7234efcac592
+            friendshipId: 3a8a7e7c-ec7b-510a-b4b2-9be3ca81fc95
+            status: ACCEPTED
+            acceptedAt: '2026-12-22T09:17:00Z'
+          eventId: b8d491ac-0c98-5698-a523-c00744df09d0
+    MessageCreatedEvent:
+      type: object
+      additionalProperties: false
+      required:
+        - event
+        - timestamp
+        - data
+        - eventId
+      properties:
+        event:
+          const: message.created
+        timestamp:
+          $ref: '#/components/schemas/UtcTime'
+        data:
+          $ref: '#/components/schemas/Message'
+        eventId:
+          $ref: '#/components/schemas/Id'
+      examples:
+        - event: message.created
+          timestamp: '2026-12-22T09:21:00Z'
+          data:
+            id: 6ba6cc67-7a4c-5fdc-9eeb-04399cd5ffb0
+            clientMessageId: a370dc2c-350d-5bc8-a7ed-70fc41a9e083
+            conversationId: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+            senderId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+            sequence: 1
+            type: TEXT
+            text: Hey Porsche! Wanna test the new sticker feature?
+            sticker: null
+            replyToId: null
+            sentAt: '2026-12-22T09:21:00Z'
+            editedAt: null
+            reactions: []
+          eventId: 47fef579-809a-53a1-b031-137b73fb82d7
+    MessageEditedEvent:
+      type: object
+      additionalProperties: false
+      required:
+        - event
+        - timestamp
+        - data
+        - eventId
+      properties:
+        event:
+          const: message.edited
+        timestamp:
+          $ref: '#/components/schemas/UtcTime'
+        data:
+          $ref: '#/components/schemas/Message'
+        eventId:
+          $ref: '#/components/schemas/Id'
+      examples:
+        - event: message.edited
+          timestamp: '2026-12-22T09:24:00Z'
+          data:
+            id: 6ba6cc67-7a4c-5fdc-9eeb-04399cd5ffb0
+            clientMessageId: a370dc2c-350d-5bc8-a7ed-70fc41a9e083
+            conversationId: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+            senderId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+            sequence: 1
+            type: TEXT
+            text: Hey Porsche! Want to try the stickers?
+            sticker: null
+            replyToId: null
+            sentAt: '2026-12-22T09:21:00Z'
+            editedAt: '2026-12-22T09:24:00Z'
+            reactions: []
+          eventId: 85214702-486f-5600-a026-bf9a7a97bca9
+    MessageDeletedEvent:
+      type: object
+      additionalProperties: false
+      required:
+        - event
+        - timestamp
+        - data
+        - eventId
+      properties:
+        event:
+          const: message.deleted
+        timestamp:
+          $ref: '#/components/schemas/UtcTime'
+        data:
+          type: object
+          additionalProperties: false
+          required:
+            - conversationId
+            - messageId
+            - sequence
+          properties:
+            conversationId:
+              $ref: '#/components/schemas/Id'
+            messageId:
+              $ref: '#/components/schemas/Id'
+            sequence:
+              type: integer
+              minimum: 1
+        eventId:
+          $ref: '#/components/schemas/Id'
+      examples:
+        - event: message.deleted
+          timestamp: '2026-12-22T09:25:00Z'
+          data:
+            conversationId: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+            messageId: 6ba6cc67-7a4c-5fdc-9eeb-04399cd5ffb0
+            sequence: 1
+          eventId: 36a79101-8259-5e5f-b642-fdd72913fbdc
+    MessageReactedEvent:
+      type: object
+      additionalProperties: false
+      required:
+        - event
+        - timestamp
+        - data
+        - eventId
+      properties:
+        event:
+          const: message.reacted
+        timestamp:
+          $ref: '#/components/schemas/UtcTime'
+        data:
+          type: object
+          additionalProperties: false
+          required:
+            - conversationId
+            - messageId
+            - reactions
+          properties:
+            conversationId:
+              $ref: '#/components/schemas/Id'
+            messageId:
+              $ref: '#/components/schemas/Id'
+            reactions:
+              type: array
+              items:
+                $ref: '#/components/schemas/Reaction'
+              minItems: 0
+        eventId:
+          $ref: '#/components/schemas/Id'
+      examples:
+        - event: message.reacted
+          timestamp: '2026-12-22T09:23:00Z'
+          data:
+            conversationId: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+            messageId: a61d56cb-92a6-5ff3-b108-a736196dcddc
+            reactions:
+              - emoji: ❤️
+                count: 1
+                reactedByMe: true
+          eventId: 34e439bb-411c-5fc9-a5c6-6036d8e5e142
+    ConversationReadEvent:
+      type: object
+      additionalProperties: false
+      required:
+        - event
+        - timestamp
+        - data
+        - eventId
+      properties:
+        event:
+          const: conversation.read
+        timestamp:
+          $ref: '#/components/schemas/UtcTime'
+        data:
+          type: object
+          additionalProperties: false
+          required:
+            - conversationId
+            - userId
+            - lastReadSequence
+            - readAt
+          properties:
+            conversationId:
+              $ref: '#/components/schemas/Id'
+            userId:
+              $ref: '#/components/schemas/Id'
+            lastReadSequence:
+              type: integer
+              minimum: 0
+            readAt:
+              $ref: '#/components/schemas/UtcTime'
+        eventId:
+          $ref: '#/components/schemas/Id'
+      examples:
+        - event: conversation.read
+          timestamp: '2026-12-22T09:22:10Z'
+          data:
+            conversationId: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+            userId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+            lastReadSequence: 2
+            readAt: '2026-12-22T09:22:10Z'
+          eventId: c07db066-3ec5-5fb4-8d51-39cb47d2aab0
+    TypingStartedEvent:
+      type: object
+      additionalProperties: false
+      required:
+        - event
+        - timestamp
+        - data
+      properties:
+        event:
+          const: typing.started
+        timestamp:
+          $ref: '#/components/schemas/UtcTime'
+        data:
+          type: object
+          additionalProperties: false
+          required:
+            - conversationId
+            - userId
+          properties:
+            conversationId:
+              $ref: '#/components/schemas/Id'
+            userId:
+              $ref: '#/components/schemas/Id'
+      examples:
+        - event: typing.started
+          timestamp: '2026-12-22T09:21:00Z'
+          data:
+            conversationId: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+            userId: 00af9062-e83d-5b86-a25e-a26685c26f0d
+    TypingStoppedEvent:
+      type: object
+      additionalProperties: false
+      required:
+        - event
+        - timestamp
+        - data
+      properties:
+        event:
+          const: typing.stopped
+        timestamp:
+          $ref: '#/components/schemas/UtcTime'
+        data:
+          type: object
+          additionalProperties: false
+          required:
+            - conversationId
+            - userId
+          properties:
+            conversationId:
+              $ref: '#/components/schemas/Id'
+            userId:
+              $ref: '#/components/schemas/Id'
+      examples:
+        - event: typing.stopped
+          timestamp: '2026-12-22T09:22:00Z'
+          data:
+            conversationId: f745928a-5d61-5fc8-a409-a83e3ebc0dbf
+            userId: 00af9062-e83d-5b86-a25e-a26685c26f0d
+    PresenceChangedEvent:
+      type: object
+      additionalProperties: false
+      required:
+        - event
+        - timestamp
+        - data
+      properties:
+        event:
+          const: presence.changed
+        timestamp:
+          $ref: '#/components/schemas/UtcTime'
+        data:
+          type: object
+          additionalProperties: false
+          required:
+            - userId
+            - presence
+          properties:
+            userId:
+              $ref: '#/components/schemas/Id'
+            presence:
+              type: string
+              enum:
+                - ONLINE
+                - OFFLINE
+                - HIDDEN
+      examples:
+        - event: presence.changed
+          timestamp: '2026-12-22T09:19:00Z'
+          data:
+            userId: 00af9062-e83d-5b86-a25e-a26685c26f0d
+            presence: ONLINE
+    CoilInvitedEvent:
+      type: object
+      additionalProperties: false
+      required:
+        - event
+        - timestamp
+        - data
+        - eventId
+      properties:
+        event:
+          const: coil.invited
+        timestamp:
+          $ref: '#/components/schemas/UtcTime'
+        data:
+          $ref: '#/components/schemas/Session'
+        eventId:
+          $ref: '#/components/schemas/Id'
+      examples:
+        - event: coil.invited
+          timestamp: '2026-12-22T10:00:00Z'
+          data:
+            title: Human–Computer Interaction
+            subject: COMPUTER_SCIENCE
+            description: Compare student app designs across countries.
+            scheduledAt: '2030-12-25T09:00:00Z'
+            durationMinutes: 60
+            language: en
+            id: 569e6663-cb99-5804-a26d-0cf4444bc6cc
+            hostId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+            status: SCHEDULED
+            conversationId: 5f73f9c0-704e-5427-92fc-b2876b8a0bba
+            participants:
+              - userId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                countryCode: TH
+                status: ACCEPTED
+              - userId: 5fb1d361-2322-593b-8314-9483d6ca4caf
+                countryCode: JP
+                status: INVITED
+              - userId: 24d66e54-ac9e-50e4-902a-27c01916493b
+                countryCode: BR
+                status: INVITED
+          eventId: b59f04b4-ee76-5511-be57-b9d32b800b01
+    CoilStartedEvent:
+      type: object
+      additionalProperties: false
+      required:
+        - event
+        - timestamp
+        - data
+        - eventId
+      properties:
+        event:
+          const: coil.started
+        timestamp:
+          $ref: '#/components/schemas/UtcTime'
+        data:
+          $ref: '#/components/schemas/Session'
+        eventId:
+          $ref: '#/components/schemas/Id'
+      examples:
+        - event: coil.started
+          timestamp: '2030-12-25T09:00:00Z'
+          data:
+            title: Human–Computer Interaction
+            subject: COMPUTER_SCIENCE
+            description: Compare student app designs across countries.
+            scheduledAt: '2030-12-25T09:00:00Z'
+            durationMinutes: 60
+            language: en
+            id: 569e6663-cb99-5804-a26d-0cf4444bc6cc
+            hostId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+            status: IN_PROGRESS
+            conversationId: 5f73f9c0-704e-5427-92fc-b2876b8a0bba
+            participants:
+              - userId: 7e4983cf-c1f3-5ff0-8b18-7870d84a3560
+                countryCode: TH
+                status: ACCEPTED
+              - userId: 5fb1d361-2322-593b-8314-9483d6ca4caf
+                countryCode: JP
+                status: ACCEPTED
+              - userId: 24d66e54-ac9e-50e4-902a-27c01916493b
+                countryCode: BR
+                status: ACCEPTED
+          eventId: 90624780-9bd6-54b5-8a2e-dc13898e666f
+    CoilCompletedEvent:
+      type: object
+      additionalProperties: false
+      required:
+        - event
+        - timestamp
+        - data
+        - eventId
+      properties:
+        event:
+          const: coil.completed
+        timestamp:
+          $ref: '#/components/schemas/UtcTime'
+        data:
+          allOf:
+            - $ref: '#/components/schemas/SessionResult'
+            - properties:
+                status:
+                  const: COMPLETED
+        eventId:
+          $ref: '#/components/schemas/Id'
+      examples:
+        - event: coil.completed
+          timestamp: '2030-12-25T10:00:00Z'
+          data:
+            sessionId: 569e6663-cb99-5804-a26d-0cf4444bc6cc
+            status: COMPLETED
+            completedAt: '2030-12-25T10:00:00Z'
+            progress:
+              completedSessions: 1
+              studyStreak: 1
+              weeklyGoal: 3
+              weeklyProgress: 1
+            rewards:
+              - type: STICKER_PACK
+                id: c31a0efb-7723-5091-bccd-30d06d00e110
+                name: COIL Crew
+                status: CLAIMABLE
+            suggestedFriends:
+              - 5fb1d361-2322-593b-8314-9483d6ca4caf
+              - 24d66e54-ac9e-50e4-902a-27c01916493b
+          eventId: 7863d96d-4253-5a9a-b5aa-20919ba79f97
+    StickerUnlockedEvent:
+      type: object
+      additionalProperties: false
+      required:
+        - event
+        - timestamp
+        - data
+        - eventId
+      properties:
+        event:
+          const: sticker.unlocked
+        timestamp:
+          $ref: '#/components/schemas/UtcTime'
+        data:
+          type: object
+          additionalProperties: false
+          required:
+            - packId
+            - name
+            - reason
+          properties:
+            packId:
+              $ref: '#/components/schemas/Id'
+            name:
+              type: string
+              minLength: 1
+            reason:
+              type: string
+              minLength: 1
+        eventId:
+          $ref: '#/components/schemas/Id'
+      examples:
+        - event: sticker.unlocked
+          timestamp: '2030-12-25T10:01:00Z'
+          data:
+            packId: c31a0efb-7723-5091-bccd-30d06d00e110
+            name: COIL Crew
+            reason: FIRST_COIL_COMPLETED
+          eventId: d4424572-a03c-5be7-95c0-d3269fc0c709
+    NotificationCreatedEvent:
+      type: object
+      additionalProperties: false
+      required:
+        - event
+        - timestamp
+        - data
+        - eventId
+      properties:
+        event:
+          const: notification.created
+        timestamp:
+          $ref: '#/components/schemas/UtcTime'
+        data:
+          $ref: '#/components/schemas/Notification'
+        eventId:
+          $ref: '#/components/schemas/Id'
+      examples:
+        - event: notification.created
+          timestamp: '2026-12-22T09:15:00Z'
+          data:
+            id: c1f93a91-639c-5e09-bb36-ab6ff374c252
+            type: FRIEND_REQUEST
+            resourceId: 772e1298-3980-5dd6-8fc8-7234efcac592
+            text: Ant sent you a friend request.
+            createdAt: '2026-12-22T09:15:00Z'
+            readAt: null
+          eventId: d1e70e1e-aac5-544b-bc19-f763ad742fb9
+    RealtimeEvent:
+      oneOf:
+        - $ref: '#/components/schemas/FriendRequestedEvent'
+        - $ref: '#/components/schemas/FriendAcceptedEvent'
+        - $ref: '#/components/schemas/MessageCreatedEvent'
+        - $ref: '#/components/schemas/MessageEditedEvent'
+        - $ref: '#/components/schemas/MessageDeletedEvent'
+        - $ref: '#/components/schemas/MessageReactedEvent'
+        - $ref: '#/components/schemas/ConversationReadEvent'
+        - $ref: '#/components/schemas/TypingStartedEvent'
+        - $ref: '#/components/schemas/TypingStoppedEvent'
+        - $ref: '#/components/schemas/PresenceChangedEvent'
+        - $ref: '#/components/schemas/CoilInvitedEvent'
+        - $ref: '#/components/schemas/CoilStartedEvent'
+        - $ref: '#/components/schemas/CoilCompletedEvent'
+        - $ref: '#/components/schemas/StickerUnlockedEvent'
+        - $ref: '#/components/schemas/NotificationCreatedEvent'
+x-realtime-events:
+  friend.requested:
+    $ref: '#/components/schemas/FriendRequestedEvent'
+  friend.accepted:
+    $ref: '#/components/schemas/FriendAcceptedEvent'
+  message.created:
+    $ref: '#/components/schemas/MessageCreatedEvent'
+  message.edited:
+    $ref: '#/components/schemas/MessageEditedEvent'
+  message.deleted:
+    $ref: '#/components/schemas/MessageDeletedEvent'
+  message.reacted:
+    $ref: '#/components/schemas/MessageReactedEvent'
+  conversation.read:
+    $ref: '#/components/schemas/ConversationReadEvent'
+  typing.started:
+    $ref: '#/components/schemas/TypingStartedEvent'
+  typing.stopped:
+    $ref: '#/components/schemas/TypingStoppedEvent'
+  presence.changed:
+    $ref: '#/components/schemas/PresenceChangedEvent'
+  coil.invited:
+    $ref: '#/components/schemas/CoilInvitedEvent'
+  coil.started:
+    $ref: '#/components/schemas/CoilStartedEvent'
+  coil.completed:
+    $ref: '#/components/schemas/CoilCompletedEvent'
+  sticker.unlocked:
+    $ref: '#/components/schemas/StickerUnlockedEvent'
+  notification.created:
+    $ref: '#/components/schemas/NotificationCreatedEvent'

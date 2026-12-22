@@ -1,0 +1,7 @@
+{
+  "success": false,
+  "error": {
+    "code": "INVALID_SESSION_TIME",
+    "message": "Choose a future date and time."
+  }
+}

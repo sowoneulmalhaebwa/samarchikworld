@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "aff17a52-87bc-5554-8643-8f06bd796ac8",
+      "name": "Mahidol University"
+    },
+    {
+      "id": "8b1e0f2b-67f5-530b-adaa-d77477365b5b",
+      "name": "Thammasat University"
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

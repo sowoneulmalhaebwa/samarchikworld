@@ -1,0 +1,21 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "ade8e0cc-5a5d-530c-88dd-d23c9069466d",
+      "name": "Computer Science",
+      "faculty": "MUIC",
+      "track": "INTERNATIONAL"
+    },
+    {
+      "id": "82e7ca69-5aa1-5b65-882c-5fc0bfcd9e8e",
+      "name": "Biology",
+      "faculty": "Faculty of Science",
+      "track": "THAI"
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

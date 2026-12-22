@@ -1,0 +1,11 @@
+{
+  "event": "conversation.read",
+  "timestamp": "2026-12-22T09:22:10Z",
+  "data": {
+    "conversationId": "f745928a-5d61-5fc8-a409-a83e3ebc0dbf",
+    "userId": "7e4983cf-c1f3-5ff0-8b18-7870d84a3560",
+    "lastReadSequence": 2,
+    "readAt": "2026-12-22T09:22:10Z"
+  },
+  "eventId": "c07db066-3ec5-5fb4-8d51-39cb47d2aab0"
+}

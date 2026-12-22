@@ -1,0 +1,36 @@
+{
+  "success": true,
+  "data": {
+    "username": "ant",
+    "nickname": "Ant",
+    "academicYear": 2,
+    "countryCode": "TH",
+    "nativeLanguages": [
+      "th"
+    ],
+    "learningLanguages": [
+      "en",
+      "ja"
+    ],
+    "interests": [
+      "Technology",
+      "Music",
+      "Design"
+    ],
+    "id": "7e4983cf-c1f3-5ff0-8b18-7870d84a3560",
+    "avatarUrl": null,
+    "bio": "",
+    "university": {
+      "id": "aff17a52-87bc-5554-8643-8f06bd796ac8",
+      "name": "Mahidol University"
+    },
+    "program": {
+      "id": "ade8e0cc-5a5d-530c-88dd-d23c9069466d",
+      "name": "Computer Science",
+      "faculty": "MUIC",
+      "track": "INTERNATIONAL"
+    },
+    "verificationStatus": "UNVERIFIED",
+    "createdAt": "2026-12-22T08:00:00Z"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "success": true,
+  "data": {
+    "id": "00af9062-e83d-5b86-a25e-a26685c26f0d",
+    "nickname": "Porsche",
+    "avatarUrl": null,
+    "username": "porsche",
+    "bio": "Interested in design and international exchange!",
+    "university": {
+      "id": "8b1e0f2b-67f5-530b-adaa-d77477365b5b",
+      "name": "Thammasat University"
+    },
+    "countryCode": "TH",
+    "interests": [
+      "Design",
+      "Technology",
+      "Photography"
+    ],
+    "relationship": {
+      "status": "NONE",
+      "mutualFriendCount": 2
+    },
+    "statistics": {
+      "completedSessions": 8,
+      "studyStreak": 5
+    }
+  }
+}

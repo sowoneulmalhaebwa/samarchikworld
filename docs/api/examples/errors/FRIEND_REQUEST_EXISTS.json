@@ -1,0 +1,7 @@
+{
+  "success": false,
+  "error": {
+    "code": "FRIEND_REQUEST_EXISTS",
+    "message": "A friend request is already pending."
+  }
+}

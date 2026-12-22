@@ -1,0 +1,28 @@
+{
+  "event": "coil.completed",
+  "timestamp": "2030-12-25T10:00:00Z",
+  "data": {
+    "sessionId": "569e6663-cb99-5804-a26d-0cf4444bc6cc",
+    "status": "COMPLETED",
+    "completedAt": "2030-12-25T10:00:00Z",
+    "progress": {
+      "completedSessions": 1,
+      "studyStreak": 1,
+      "weeklyGoal": 3,
+      "weeklyProgress": 1
+    },
+    "rewards": [
+      {
+        "type": "STICKER_PACK",
+        "id": "c31a0efb-7723-5091-bccd-30d06d00e110",
+        "name": "COIL Crew",
+        "status": "CLAIMABLE"
+      }
+    ],
+    "suggestedFriends": [
+      "5fb1d361-2322-593b-8314-9483d6ca4caf",
+      "24d66e54-ac9e-50e4-902a-27c01916493b"
+    ]
+  },
+  "eventId": "7863d96d-4253-5a9a-b5aa-20919ba79f97"
+}

@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "data": {
+    "title": "Human–Computer Interaction",
+    "subject": "COMPUTER_SCIENCE",
+    "description": "Compare student app designs across countries.",
+    "scheduledAt": "2030-12-25T09:00:00Z",
+    "durationMinutes": 60,
+    "language": "en",
+    "id": "569e6663-cb99-5804-a26d-0cf4444bc6cc",
+    "hostId": "7e4983cf-c1f3-5ff0-8b18-7870d84a3560",
+    "status": "SCHEDULED",
+    "conversationId": "5f73f9c0-704e-5427-92fc-b2876b8a0bba",
+    "participants": [
+      {
+        "userId": "7e4983cf-c1f3-5ff0-8b18-7870d84a3560",
+        "countryCode": "TH",
+        "status": "ACCEPTED"
+      },
+      {
+        "userId": "5fb1d361-2322-593b-8314-9483d6ca4caf",
+        "countryCode": "JP",
+        "status": "INVITED"
+      },
+      {
+        "userId": "24d66e54-ac9e-50e4-902a-27c01916493b",
+        "countryCode": "BR",
+        "status": "INVITED"
+      }
+    ]
+  }
+}

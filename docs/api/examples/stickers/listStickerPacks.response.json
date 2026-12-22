@@ -1,0 +1,32 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "43f7c74d-9145-591b-bfa7-77f31a909d04",
+      "name": "Thai Student Life",
+      "description": "Everyday Thai campus expressions.",
+      "coverUrl": "https://assets.example.invalid/thai/cover.webp",
+      "stickerCount": 3,
+      "unlockType": "FREE",
+      "isOwned": true,
+      "requirement": null
+    },
+    {
+      "id": "c31a0efb-7723-5091-bccd-30d06d00e110",
+      "name": "COIL Crew",
+      "description": "Celebrate international teamwork.",
+      "coverUrl": "https://assets.example.invalid/coil/cover.webp",
+      "stickerCount": 16,
+      "unlockType": "COIL_COMPLETION",
+      "isOwned": false,
+      "requirement": {
+        "target": 1,
+        "progress": 0
+      }
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

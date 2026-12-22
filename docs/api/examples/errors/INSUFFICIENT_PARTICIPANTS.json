@@ -1,0 +1,7 @@
+{
+  "success": false,
+  "error": {
+    "code": "INSUFFICIENT_PARTICIPANTS",
+    "message": "Invite at least two eligible classmates."
+  }
+}

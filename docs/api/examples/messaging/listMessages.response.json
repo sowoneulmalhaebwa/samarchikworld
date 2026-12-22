@@ -1,0 +1,58 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "6ba6cc67-7a4c-5fdc-9eeb-04399cd5ffb0",
+      "clientMessageId": "a370dc2c-350d-5bc8-a7ed-70fc41a9e083",
+      "conversationId": "f745928a-5d61-5fc8-a409-a83e3ebc0dbf",
+      "senderId": "7e4983cf-c1f3-5ff0-8b18-7870d84a3560",
+      "sequence": 1,
+      "type": "TEXT",
+      "text": "Hey Porsche! Wanna test the new sticker feature?",
+      "sticker": null,
+      "replyToId": null,
+      "sentAt": "2026-12-22T09:21:00Z",
+      "editedAt": null,
+      "reactions": []
+    },
+    {
+      "id": "a61d56cb-92a6-5ff3-b108-a736196dcddc",
+      "clientMessageId": "3f094471-8b15-5f79-9197-c815f13d27cb",
+      "conversationId": "f745928a-5d61-5fc8-a409-a83e3ebc0dbf",
+      "senderId": "00af9062-e83d-5b86-a25e-a26685c26f0d",
+      "sequence": 2,
+      "type": "TEXT",
+      "text": "Sure! Let's try it.",
+      "sticker": null,
+      "replyToId": "6ba6cc67-7a4c-5fdc-9eeb-04399cd5ffb0",
+      "sentAt": "2026-12-22T09:22:00Z",
+      "editedAt": null,
+      "reactions": []
+    },
+    {
+      "id": "88311607-97a5-5176-b3f2-8322ca159d8c",
+      "clientMessageId": "387893a9-2711-5ce8-92a0-a3b109b6da9e",
+      "conversationId": "f745928a-5d61-5fc8-a409-a83e3ebc0dbf",
+      "senderId": "7e4983cf-c1f3-5ff0-8b18-7870d84a3560",
+      "sequence": 3,
+      "type": "STICKER",
+      "text": null,
+      "sticker": {
+        "id": "2ec2fc25-7506-5c71-a86f-6baae5f64034",
+        "name": "Keep Fighting",
+        "text": "สู้ ๆ",
+        "emoji": "💪",
+        "assetUrl": "https://assets.example.invalid/thai/susu.webp",
+        "animated": false
+      },
+      "replyToId": null,
+      "sentAt": "2026-12-22T09:23:00Z",
+      "editedAt": null,
+      "reactions": []
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

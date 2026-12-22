@@ -1,0 +1,10 @@
+{
+  "event": "sticker.unlocked",
+  "timestamp": "2030-12-25T10:01:00Z",
+  "data": {
+    "packId": "c31a0efb-7723-5091-bccd-30d06d00e110",
+    "name": "COIL Crew",
+    "reason": "FIRST_COIL_COMPLETED"
+  },
+  "eventId": "d4424572-a03c-5be7-95c0-d3269fc0c709"
+}

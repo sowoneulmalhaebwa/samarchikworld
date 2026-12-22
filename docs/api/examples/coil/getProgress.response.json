@@ -1,0 +1,9 @@
+{
+  "success": true,
+  "data": {
+    "completedSessions": 1,
+    "studyStreak": 1,
+    "weeklyGoal": 3,
+    "weeklyProgress": 1
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "success": true,
+  "data": {
+    "id": "c1f93a91-639c-5e09-bb36-ab6ff374c252",
+    "type": "FRIEND_REQUEST",
+    "resourceId": "772e1298-3980-5dd6-8fc8-7234efcac592",
+    "text": "Ant sent you a friend request.",
+    "createdAt": "2026-12-22T09:15:00Z",
+    "readAt": "2026-12-22T09:16:00Z"
+  }
+}

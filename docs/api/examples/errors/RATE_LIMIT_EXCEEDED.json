@@ -1,0 +1,7 @@
+{
+  "success": false,
+  "error": {
+    "code": "RATE_LIMIT_EXCEEDED",
+    "message": "Wait a moment before trying again."
+  }
+}

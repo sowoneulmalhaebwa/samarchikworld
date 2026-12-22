@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "data": {
+    "id": "c31a0efb-7723-5091-bccd-30d06d00e110",
+    "name": "COIL Crew",
+    "description": "Celebrate international teamwork.",
+    "coverUrl": "https://assets.example.invalid/coil/cover.webp",
+    "stickerCount": 16,
+    "unlockType": "COIL_COMPLETION",
+    "isOwned": true,
+    "requirement": {
+      "target": 1,
+      "progress": 1
+    }
+  }
+}

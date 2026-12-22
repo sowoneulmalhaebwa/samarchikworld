@@ -1,0 +1,7 @@
+{
+  "success": false,
+  "error": {
+    "code": "USER_NOT_FOUND",
+    "message": "Student unavailable."
+  }
+}

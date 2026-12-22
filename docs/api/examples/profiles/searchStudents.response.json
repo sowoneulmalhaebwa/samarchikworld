@@ -1,0 +1,14 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "00af9062-e83d-5b86-a25e-a26685c26f0d",
+      "nickname": "Porsche",
+      "avatarUrl": null
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

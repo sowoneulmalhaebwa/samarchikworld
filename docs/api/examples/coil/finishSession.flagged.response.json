@@ -1,0 +1,16 @@
+{
+  "success": true,
+  "data": {
+    "sessionId": "569e6663-cb99-5804-a26d-0cf4444bc6cc",
+    "status": "FLAGGED",
+    "completedAt": "2030-12-25T10:00:00Z",
+    "progress": {
+      "completedSessions": 0,
+      "studyStreak": 0,
+      "weeklyGoal": 3,
+      "weeklyProgress": 0
+    },
+    "rewards": [],
+    "suggestedFriends": []
+  }
+}

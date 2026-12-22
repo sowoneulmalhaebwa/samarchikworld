@@ -1,0 +1,24 @@
+{
+  "success": true,
+  "data": {
+    "id": "88311607-97a5-5176-b3f2-8322ca159d8c",
+    "clientMessageId": "387893a9-2711-5ce8-92a0-a3b109b6da9e",
+    "conversationId": "f745928a-5d61-5fc8-a409-a83e3ebc0dbf",
+    "senderId": "7e4983cf-c1f3-5ff0-8b18-7870d84a3560",
+    "sequence": 3,
+    "type": "STICKER",
+    "text": null,
+    "sticker": {
+      "id": "2ec2fc25-7506-5c71-a86f-6baae5f64034",
+      "name": "Keep Fighting",
+      "text": "สู้ ๆ",
+      "emoji": "💪",
+      "assetUrl": "https://assets.example.invalid/thai/susu.webp",
+      "animated": false
+    },
+    "replyToId": null,
+    "sentAt": "2026-12-22T09:23:00Z",
+    "editedAt": null,
+    "reactions": []
+  }
+}

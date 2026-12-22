@@ -1,0 +1,16 @@
+{
+  "event": "message.reacted",
+  "timestamp": "2026-12-22T09:23:00Z",
+  "data": {
+    "conversationId": "f745928a-5d61-5fc8-a409-a83e3ebc0dbf",
+    "messageId": "a61d56cb-92a6-5ff3-b108-a736196dcddc",
+    "reactions": [
+      {
+        "emoji": "❤️",
+        "count": 1,
+        "reactedByMe": true
+      }
+    ]
+  },
+  "eventId": "34e439bb-411c-5fc9-a5c6-6036d8e5e142"
+}

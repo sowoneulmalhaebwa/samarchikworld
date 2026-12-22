@@ -1,0 +1,8 @@
+{
+  "event": "typing.stopped",
+  "timestamp": "2026-12-22T09:22:00Z",
+  "data": {
+    "conversationId": "f745928a-5d61-5fc8-a409-a83e3ebc0dbf",
+    "userId": "00af9062-e83d-5b86-a25e-a26685c26f0d"
+  }
+}

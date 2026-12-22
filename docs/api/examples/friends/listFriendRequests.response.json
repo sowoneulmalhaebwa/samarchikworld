@@ -1,0 +1,26 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "772e1298-3980-5dd6-8fc8-7234efcac592",
+      "requester": {
+        "id": "7e4983cf-c1f3-5ff0-8b18-7870d84a3560",
+        "nickname": "Ant",
+        "avatarUrl": null
+      },
+      "recipient": {
+        "id": "00af9062-e83d-5b86-a25e-a26685c26f0d",
+        "nickname": "Porsche",
+        "avatarUrl": null
+      },
+      "source": "USERNAME_SEARCH",
+      "message": "Want to test the new sticker pack?",
+      "status": "PENDING",
+      "createdAt": "2026-12-22T09:15:00Z"
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

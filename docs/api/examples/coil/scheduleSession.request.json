@@ -1,0 +1,12 @@
+{
+  "title": "Human–Computer Interaction",
+  "subject": "COMPUTER_SCIENCE",
+  "description": "Compare student app designs across countries.",
+  "scheduledAt": "2030-12-25T09:00:00Z",
+  "durationMinutes": 60,
+  "participantIds": [
+    "5fb1d361-2322-593b-8314-9483d6ca4caf",
+    "24d66e54-ac9e-50e4-902a-27c01916493b"
+  ],
+  "language": "en"
+}

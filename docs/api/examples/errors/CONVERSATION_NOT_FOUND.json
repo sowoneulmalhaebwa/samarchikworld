@@ -1,0 +1,7 @@
+{
+  "success": false,
+  "error": {
+    "code": "CONVERSATION_NOT_FOUND",
+    "message": "Conversation unavailable."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "success": true,
+  "data": {
+    "partnerId": "5fb1d361-2322-593b-8314-9483d6ca4caf",
+    "offeredLanguage": "th",
+    "requestedLanguage": "ja",
+    "id": "d0319d1a-f4f2-5f9a-81c7-65c8e603ed23",
+    "requesterId": "7e4983cf-c1f3-5ff0-8b18-7870d84a3560",
+    "status": "ACCEPTED",
+    "conversationId": "bfde0869-b6c2-5c2c-9c22-cb30a1d3a63e"
+  }
+}

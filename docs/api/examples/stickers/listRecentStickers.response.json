@@ -1,0 +1,17 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "2ec2fc25-7506-5c71-a86f-6baae5f64034",
+      "name": "Keep Fighting",
+      "text": "สู้ ๆ",
+      "emoji": "💪",
+      "assetUrl": "https://assets.example.invalid/thai/susu.webp",
+      "animated": false
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}

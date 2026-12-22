@@ -1,0 +1,19 @@
+{
+  "success": true,
+  "data": [
+    {
+      "id": "43f7c74d-9145-591b-bfa7-77f31a909d04",
+      "name": "Thai Student Life",
+      "description": "Everyday Thai campus expressions.",
+      "coverUrl": "https://assets.example.invalid/thai/cover.webp",
+      "stickerCount": 3,
+      "unlockType": "FREE",
+      "isOwned": true,
+      "requirement": null
+    }
+  ],
+  "meta": {
+    "nextCursor": null,
+    "hasMore": false
+  }
+}
